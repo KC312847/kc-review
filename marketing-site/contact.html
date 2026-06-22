@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Kennedy Construction | Chicago Bathroom Remodel</title>
+  <meta name="description" content="Get in touch with Kennedy Construction for your Chicago bathroom remodel. Start with our quote form for a preliminary estimate in 24 hours." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://api.fontshare.com" />
+  <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .page-hero { padding-top: clamp(9rem, 16vw, 13rem); }
+    .page-hero h1 { max-width: 14ch; margin-top: 1.25rem; }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: clamp(3rem, 7vw, 8rem);
+      margin-top: clamp(3rem, 6vw, 5rem);
+      align-items: start;
+    }
+
+    .contact-details { position: sticky; top: 8rem; }
+    .contact-block { padding: 1.75rem 0; border-top: 1px solid var(--hairline); }
+    .contact-block h3 {
+      font-size: 0.6875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--slate-blue); /* categorization is Slate Blue, not copper/stone */
+      margin-bottom: 0.625rem;
+    }
+    .contact-block .big {
+      font-family: var(--serif);
+      font-size: clamp(1.25rem, 2vw, 1.625rem);
+      font-weight: 400;
+      overflow-wrap: anywhere; /* email wraps instead of overflowing on phones */
+    }
+    .contact-block .big:hover { color: var(--bronze); }
+    .contact-block p { font-size: 0.9375rem; color: var(--ink-soft); margin-top: 0.375rem; }
+
+    .fastlane {
+      background: var(--charcoal);
+      color: var(--paper);
+      padding: 2.25rem;
+      margin-bottom: 2.5rem;
+    }
+    .fastlane h3 { font-family: var(--serif); font-size: 1.375rem; font-weight: 400; margin: 0 0 0.625rem; }
+    .fastlane h3 em { font-style: italic; color: var(--bronze-soft); }
+    .fastlane p { font-size: 0.9375rem; color: rgba(245,241,236,0.65); margin-bottom: 1.5rem; }
+
+    .contact-form { border: 1px solid var(--hairline); padding: clamp(1.75rem, 4vw, 3rem); background: rgba(255,255,255,0.35); }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .form-grid .field--full { grid-column: 1 / -1; }
+    .form-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-top: 2.5rem;
+    }
+    .form-foot .caption { max-width: 30ch; }
+    .form-success {
+      display: none;
+      padding: 1.25rem 0 0;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1.125rem;
+      color: var(--bronze);
+    }
+
+    @media (max-width: 991px) {
+      .contact-grid { grid-template-columns: 1fr; }
+      .contact-details { position: static; }
+      .form-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="index.html" class="wordmark">
+        <img class="logo-light" src="assets/kc-logo-on-light.svg" alt="Kennedy Construction" />
+        <img class="logo-dark" src="assets/kc-logo-on-dark.svg" alt="Kennedy Construction" />
+      </a>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="finish-packs.html">Finish Packs</a>
+        <a href="contact.html" class="is-active">Contact</a>
+        <a href="quote.html" class="btn btn--ghost">Get your quote <span class="arrow">→</span></a>
+      </nav>
+      <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Site">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="finish-packs.html">Finish Packs</a>
+    <a href="contact.html" class="is-active">Contact</a>
+    <a href="quote.html" class="btn btn--paper">Get your quote <span class="arrow">→</span></a>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero wrap">
+    <span class="eyebrow reveal">Contact · Chicago &amp; Suburbs</span>
+    <h1 class="display display-lg reveal">Let's talk about your bathroom.</h1>
+
+    <div class="contact-grid">
+      <div class="contact-details">
+        <div class="fastlane reveal">
+          <h3>Pricing a project? Skip the inbox entirely.</h3>
+          <p>The fastest way to get started is our online quote form. You'll have a preliminary estimate within 24 hours, with labor and materials on separate lines.</p>
+          <a href="quote.html" class="btn btn--paper">Get your quote <span class="arrow">→</span></a>
+        </div>
+        <div class="contact-block reveal">
+          <h3>Email</h3>
+          <a class="big" href="mailto:support@kennedyconstructionco.com">support@kennedyconstructionco.com</a>
+          <p>Replies within one business day.</p>
+        </div>
+        <div class="contact-block reveal">
+          <h3>Service Area</h3>
+          <span class="big">Chicago + suburbs</span>
+          <p>Our quote form captures your location and scope, so we can flag permit requirements before you commit to anything.</p>
+        </div>
+      </div>
+
+      <form class="contact-form reveal" id="contactForm">
+        <div class="form-grid">
+          <div class="field"><label for="name">Name</label><input id="name" name="name" type="text" placeholder="Jane Doe" required /></div>
+          <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" placeholder="jane@email.com" required /></div>
+          <div class="field"><label for="phone">Phone (optional)</label><input id="phone" name="phone" type="tel" placeholder="(312) 555-0000" /></div>
+          <div class="field">
+            <label for="topic">I'm writing about</label>
+            <select id="topic" name="topic">
+              <option>A new bathroom remodel</option>
+              <option>A quote I already received</option>
+              <option>A current project</option>
+              <option>Something else</option>
+            </select>
+          </div>
+          <div class="field field--full">
+            <label for="neighborhood">Neighborhood / suburb</label>
+            <input id="neighborhood" name="neighborhood" type="text" placeholder="e.g. Lincoln Park, Oak Park…" />
+          </div>
+          <div class="field field--full">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Tell us about the room: size, what's staying, what's going."></textarea>
+          </div>
+        </div>
+        <div class="form-foot">
+          <button type="submit" class="btn">Send message <span class="arrow">→</span></button>
+          <span class="caption">No newsletters, no drip campaigns. We only write back about your project.</span>
+        </div>
+        <p class="form-success" id="formSuccess">Thank you, your note is in. Expect a reply within one business day.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="wrap footer-cta">
+      <span class="eyebrow">Start Here</span>
+      <h2 class="display display-lg reveal" style="margin-top:1.25rem">Ready to find out what your bathroom costs?</h2>
+      <div class="footer-cta-row">
+        <p>Fill out the quote form. Five minutes now saves you weeks of guessing. Our licensed GC reviews every submission personally.</p>
+        <a href="quote.html" class="btn btn--paper">Get your quote <span class="arrow">→</span></a>
+      </div>
+    </div>
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <span class="wordmark"><img src="assets/kc-logo-on-dark.svg" alt="Kennedy Construction" /></span>
+        <p>Bathroom remodeling made simple</p>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="finish-packs.html">Finish Packs</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Start</h4>
+        <ul>
+          <li><a href="quote.html">Get your quote</a></li>
+          <li><a href="finish-packs.html">Compare Finish Packs</a></li>
+          <li><a href="contact.html">Ask a question</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Guides</h4>
+        <ul>
+          <li><a href="bathroom-remodel-cost-chicago.html">Bathroom remodel cost</a></li>
+          <li><a href="master-bathroom-remodel-chicago.html">Master bathroom remodel</a></li>
+          <li><a href="tub-to-shower-conversion-chicago.html">Tub-to-shower conversion</a></li>
+          <li><a href="areas-we-serve.html">Areas we serve</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:support@kennedyconstructionco.com">support@kennedyconstructionco.com</a></li>
+          <li>Chicago, Illinois</li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <span>© 2026 Kennedy Construction. All rights reserved.</span>
+      <span class="footer-legal"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></span>
+      <span>Licensed General Contractor, State of Illinois</span>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+  <script>
+    document.getElementById("contactForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      document.getElementById("formSuccess").style.display = "block";
+      e.target.querySelector("button[type=submit]").disabled = true;
+    });
+  </script>
+</body>
+</html>

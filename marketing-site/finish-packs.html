@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bathroom Remodel Pricing | Kennedy Finish Packs</title>
+  <meta name="description" content="Choose your Chicago bathroom remodel budget with Kennedy Finish Packs. Essential, Mid-Range, and Premium tiers from $15K to $37K, custom priced separately." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://api.fontshare.com" />
+  <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .page-hero { padding-top: clamp(9rem, 16vw, 13rem); }
+    .page-hero h1 { max-width: 13ch; margin-top: 1.25rem; }
+    .page-hero-row {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: clamp(2rem, 5vw, 6rem);
+      align-items: end;
+      margin-top: clamp(2rem, 4vw, 3.5rem);
+      padding-bottom: clamp(2.5rem, 5vw, 4rem);
+      border-bottom: 1px solid var(--hairline);
+    }
+    .page-hero-row .lede { max-width: 44ch; }
+
+    /* In-page section nav (.pack-nav) now lives in styles.css (shared with
+       the SEO / service-area pages). Page-specific scroll-margin stays below. */
+
+    /* Overview / education section: editorial heading-left, copy-right */
+    .pack-overview {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: clamp(2rem, 6vw, 6rem);
+      /* vertical only; this element is also .wrap, so let .wrap keep the
+         left/right gutter (a `padding: x 0` shorthand would zero it and
+         push the content past the logo line) */
+      padding-top: clamp(4rem, 8vw, 7rem);
+      padding-bottom: clamp(4rem, 8vw, 7rem);
+      border-bottom: 1px solid var(--hairline);
+      scroll-margin-top: 8.5rem;
+    }
+    .pack-overview-head .display-md { margin-top: 1.25rem; max-width: 15ch; }
+    .pack-overview-body p { color: var(--ink-soft); margin-bottom: 1.25rem; max-width: 62ch; }
+    .pack-overview-body p:last-child { margin-bottom: 0; }
+
+    /* Pack chapters */
+    .pack {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: clamp(2.5rem, 6vw, 7rem);
+      padding: clamp(4rem, 8vw, 7rem) 0;
+      border-bottom: 1px solid var(--hairline);
+      scroll-margin-top: 8.5rem;
+    }
+    .pack:nth-child(even) .pack-media { order: 2; }
+    .pack-media figure { aspect-ratio: 4 / 5; }
+    /* Per-tier color swatches + "style reference" figcaption removed 2026-06-15
+       (Tyler); tabled to _docs/kc-parked-ideas-v1.md as a post-MVP feature. */
+    .pack-head {
+      display: flex;
+      align-items: center; /* center the tag pill against the title (baseline dropped it low) */
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .pack-head h2 {
+      font-family: var(--serif);
+      font-size: clamp(2.25rem, 4vw, 3.5rem);
+      font-weight: 400;
+      line-height: 1.05;
+    }
+    .pack-tag {
+      font-size: 0.6875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--slate-blue); /* categorization is Slate Blue, not copper */
+      border: 1px solid currentColor;
+      border-radius: 999px;
+      padding: 0.375rem 0.875rem;
+      white-space: nowrap;
+    }
+    .pack-tagline {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1.25rem;
+      color: var(--ink-soft);
+      margin-top: 1rem;
+    }
+    .pack-body p { color: var(--ink-soft); margin-top: 1.25rem; max-width: 52ch; }
+    .pack-specs { margin-top: 2.25rem; border-top: 1px solid var(--hairline); }
+    .pack-spec {
+      display: grid;
+      grid-template-columns: 13rem 1fr;
+      gap: 1.5rem;
+      padding: 0.875rem 0;
+      border-bottom: 1px solid var(--hairline);
+      font-size: 0.9375rem;
+    }
+    .pack-spec dt {
+      font-size: 0.6875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--stone);
+      padding-top: 0.2rem;
+    }
+    .pack-spec dd { color: var(--ink-soft); }
+    .pack-spec dd strong { color: var(--ink); font-weight: 500; }
+    .pack-actions { display: flex; gap: 1.25rem; align-items: center; margin-top: 2.25rem; flex-wrap: wrap; }
+
+    /* Fee explainer: reversed out to Sandstone (light) so the page doesn't
+       stack two dark blocks (this section + the dark footer CTA below it).
+       The Sandstone lets it breathe, then flows straight into the dark
+       footer (the gap band is removed via .fee + .site-footer). 2026-06-15 */
+    .fee {
+      background: var(--sandstone);
+      color: var(--ink);
+      margin-top: clamp(4.5rem, 9vw, 8rem);
+      padding: clamp(5rem, 10vw, 8rem) 0;
+    }
+    .fee-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(3rem, 6vw, 7rem);
+      align-items: start;
+    }
+    .fee .display-md { margin-top: 1.25rem; max-width: 16ch; }
+    .fee p { color: var(--ink-soft); margin-bottom: 1.25rem; }
+    /* receipt panel: Linen lifts off the Sandstone section */
+    .fee-math {
+      background: var(--linen);
+      border: 1px solid var(--clay-border);
+      padding: 2.5rem;
+    }
+    .fee-math h3 {
+      font-size: 0.6875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: var(--ada-copper); /* body-size copper on light = ADA Copper */
+      margin-bottom: 1.75rem;
+    }
+    .fee-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.875rem 0;
+      border-bottom: 1px solid var(--clay-border);
+      font-size: 0.9375rem;
+    }
+    .fee-line span:first-child { color: var(--ink-soft); }
+    .fee-line span:last-child { font-family: var(--serif); font-size: 1.0625rem; }
+    .fee-line--total { border-bottom: 0; padding-top: 1.25rem; }
+    .fee-line--total span { font-weight: 550; color: var(--ink); }
+    .fee-line--total span:last-child { font-size: 1.5rem; color: var(--ada-copper); }
+
+    /* fee is light, the footer below is dark: drop the Linen gap band so the
+       Sandstone flows straight into the charcoal footer (scoped to this page) */
+    .fee + .site-footer { margin-top: 0; }
+
+    @media (max-width: 991px) {
+      .page-hero-row, .pack, .pack-overview, .fee-grid { grid-template-columns: 1fr; }
+      .pack:nth-child(even) .pack-media { order: 0; }
+      .pack-spec { grid-template-columns: 1fr; gap: 0.25rem; }
+    }
+
+    @media (max-width: 767px) {
+      /* .pack-nav mobile top now in styles.css */
+      .pack, .pack-overview { scroll-margin-top: 7rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="index.html" class="wordmark">
+        <img class="logo-light" src="assets/kc-logo-on-light.svg" alt="Kennedy Construction" />
+        <img class="logo-dark" src="assets/kc-logo-on-dark.svg" alt="Kennedy Construction" />
+      </a>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="finish-packs.html" class="is-active">Finish Packs</a>
+        <a href="contact.html">Contact</a>
+        <a href="quote.html" class="btn btn--ghost">Get your quote <span class="arrow">→</span></a>
+      </nav>
+      <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Site">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="finish-packs.html" class="is-active">Finish Packs</a>
+    <a href="contact.html">Contact</a>
+    <a href="quote.html" class="btn btn--paper">Get your quote <span class="arrow">→</span></a>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero wrap">
+    <span class="eyebrow reveal">The Finish Packs · Three Budget Tiers</span>
+    <h1 class="display display-lg reveal">Know your budget before you pick a single tile.</h1>
+    <div class="page-hero-row">
+      <p class="lede reveal">Finish Packs are how we give you pricing clarity from the start. Each tier anchors your project to a budget range, so you're never guessing what "mid-range" or "high-end" means in dollars. Pick a tier now, refine your picks during the design consultation.</p>
+      <span class="caption reveal">Labor is priced separately, by the space.<br />You'll see both when you <a href="quote.html" style="text-decoration:underline">get your quote</a>.</span>
+    </div>
+  </section>
+
+  <!-- IN-PAGE NAV (sticky, sits under the hero rule) -->
+  <nav class="pack-nav" aria-label="Finish Packs sections">
+    <div class="wrap pack-nav-inner">
+      <a href="#overview">Overview</a>
+      <a href="#essential">Essential</a>
+      <a href="#mid-range">Mid-Range</a>
+      <a href="#premium">Premium</a>
+    </div>
+  </nav>
+
+  <!-- OVERVIEW -->
+  <section class="wrap pack-overview" id="overview">
+    <div class="pack-overview-head">
+      <span class="eyebrow reveal">How Finish Packs Work</span>
+      <h2 class="display display-md reveal">Your Finish Pack is a starting point. Not a finish line.</h2>
+    </div>
+    <div class="pack-overview-body">
+      <p class="reveal">When you fill out the quote form, you pick the tier that best fits your budget. Our team uses that tier to build your preliminary estimate. For a full breakdown of what a remodel costs, see our <a href="bathroom-remodel-cost-chicago.html" style="text-decoration:underline">Chicago bathroom remodel cost guide</a>.</p>
+      <p class="reveal">During the in-person design consultation, we walk you through actual material options in your price range. You'll visit suppliers (Floor &amp; Decor is a common one) to see and touch the materials. We'll send you a curated list of options in your tier to narrow things down before the visit.</p>
+      <p class="reveal">If something from a higher tier catches your eye, we show you the price difference right there. No pressure, no hidden costs. You see the delta and decide.</p>
+      <p class="reveal">Once you lock in your selections, our team confirms the final proposal and orders materials. Typical selection timeline: 1 to 2 weeks after the site visit, with a deadline to keep the project on schedule.</p>
+    </div>
+  </section>
+
+  <!-- PACKS -->
+  <section class="wrap">
+
+    <article class="pack" id="essential">
+      <div class="pack-media">
+        <figure>
+          <div class="reveal-img" style="aspect-ratio:4/5"><img src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?q=80&w=1400&auto=format&fit=crop" alt="Clean classic white bathroom with simple fixtures" /></div>
+        </figure>
+      </div>
+      <div class="pack-body">
+        <div class="pack-head reveal">
+          <h2>Essential</h2>
+          <span class="pack-tag">Quality Basics</span>
+        </div>
+        <p class="pack-tagline reveal">Honest and quiet. A practical refresh.</p>
+        <p class="reveal">Clean, durable finishes from stocked SKUs. Quality materials that get the job done without overbuilding. Scratch and moisture-resistant surfaces made for high-traffic use, in neutral tones that never go out of style.</p>
+        <dl class="pack-specs reveal">
+          <div class="pack-spec"><dt>Materials range</dt><dd><strong>$3,500 to $5,000</strong> (materials at cost)</dd></div>
+          <div class="pack-spec"><dt>Tile</dt><dd>Stocked porcelain, classic formats</dd></div>
+          <div class="pack-spec"><dt>Vanity &amp; counters</dt><dd>Pre-built vanity, quality laminate or cultured stone</dd></div>
+          <div class="pack-spec"><dt>Fixture brands</dt><dd>Moen and Delta, with a Kohler valve available</dd></div>
+          <div class="pack-spec"><dt>Lead time</dt><dd>Fastest install. Streamlined selection reduces delays</dd></div>
+        </dl>
+        <div class="pack-actions reveal">
+          <a href="quote.html" class="btn">Get your quote with Essential <span class="arrow">→</span></a>
+        </div>
+      </div>
+    </article>
+
+    <article class="pack" id="mid-range">
+      <div class="pack-media">
+        <figure>
+          <div class="reveal-img" style="aspect-ratio:4/5"><img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?q=80&w=1400&auto=format&fit=crop" alt="Modern bathroom with glass shower and upgraded vanity" /></div>
+        </figure>
+      </div>
+      <div class="pack-body">
+        <div class="pack-head reveal">
+          <h2>Mid-Range</h2>
+          <span class="pack-tag">Most Chosen</span>
+        </div>
+        <p class="pack-tagline reveal">Upgrades that make a visible difference.</p>
+        <p class="reveal">Our most popular choice for Chicago homeowners. Larger-format porcelain, solid-surface counters, and brand-name fittings. Better tile, better fixtures, better hardware, balanced against a budget that stays practical.</p>
+        <dl class="pack-specs reveal">
+          <div class="pack-spec"><dt>Materials range</dt><dd><strong>$3,500 to $7,000</strong> (materials at cost)</dd></div>
+          <div class="pack-spec"><dt>Tile</dt><dd>Large-format porcelain, curated modern styles</dd></div>
+          <div class="pack-spec"><dt>Vanity &amp; counters</dt><dd>Upgraded vanity, solid-surface counters</dd></div>
+          <div class="pack-spec"><dt>Fixture brands</dt><dd>Moen and Delta, with a Kohler valve available</dd></div>
+          <div class="pack-spec"><dt>Sourcing</dt><dd>Vetted Chicago suppliers, multiple curated looks</dd></div>
+        </dl>
+        <div class="pack-actions reveal">
+          <a href="quote.html" class="btn">Get your quote with Mid-Range <span class="arrow">→</span></a>
+        </div>
+      </div>
+    </article>
+
+    <article class="pack" id="premium">
+      <div class="pack-media">
+        <figure>
+          <div class="reveal-img" style="aspect-ratio:4/5"><img src="https://images.unsplash.com/photo-1564540583246-934409427776?q=80&w=1400&auto=format&fit=crop" alt="Premium marble bathroom with brass mirrors and custom vanity" /></div>
+        </figure>
+      </div>
+      <div class="pack-body">
+        <div class="pack-head reveal">
+          <h2>Premium</h2>
+          <span class="pack-tag">Designer-Led</span>
+        </div>
+        <p class="pack-tagline reveal">For a room that feels like a different house.</p>
+        <p class="reveal">Natural stone or hand-glazed tile, a custom vanity, and mixed metals. High-end materials and refined details for homeowners who want the best of everything, with heated floors and smart comforts on the table.</p>
+        <dl class="pack-specs reveal">
+          <div class="pack-spec"><dt>Materials range</dt><dd><strong>$3,500 to $10,000</strong> (materials at cost)</dd></div>
+          <div class="pack-spec"><dt>Tile</dt><dd>Natural stone or hand-glazed, designer layouts</dd></div>
+          <div class="pack-spec"><dt>Vanity &amp; counters</dt><dd>Custom vanity, stone counters</dd></div>
+          <div class="pack-spec"><dt>Fixture brands</dt><dd>Moen, Delta, and Kohler, in mixed-metal finishes</dd></div>
+          <div class="pack-spec"><dt>Comforts</dt><dd>Heated floors, premium lighting, smart-home ready</dd></div>
+        </dl>
+        <div class="pack-actions reveal">
+          <a href="quote.html" class="btn">Get your quote with Premium <span class="arrow">→</span></a>
+        </div>
+      </div>
+    </article>
+
+  </section>
+
+  <!-- FEE EXPLAINER -->
+  <section class="fee">
+    <div class="wrap fee-grid">
+      <div>
+        <span class="eyebrow">What the Project Fee Covers</span>
+        <h2 class="display display-md reveal">One flat fee, on its own line.</h2>
+        <p class="reveal" style="margin-top:1.5rem">Your remodel has two costs, the labor and the materials, and one flat 18% project fee on the two of them together. It pays for the work you don't see on site: the design of your project, every material sourced and delivered, and every trade scheduled and managed, all backed by a licensed, insured company.</p>
+        <p class="reveal">You see the fee as its own line in your estimate and your proposal, calculated on your labor and materials total. No markup hidden inside a materials number. We'd rather show you the receipt.</p>
+      </div>
+      <div class="fee-math reveal">
+        <h3>How a standard tub bath reads</h3>
+        <!-- [TK & Justin] Figures derived from master-profile section 9 confirmed ranges: Standard (tub) labor $14k-16k; Mid-Range materials at cost $3.5k-7k; 18% project fee on the labor+materials total. Confirm this is the representative example before launch. -->
+        <div class="fee-line"><span>Labor, set by the space</span><span>$14,000 to 16,000</span></div>
+        <div class="fee-line"><span>Materials (Mid-Range, at cost)</span><span>$3,500 to 7,000</span></div>
+        <div class="fee-line"><span>Project fee, 18% of the total</span><span>$3,150 to 4,140</span></div>
+        <div class="fee-line fee-line--total"><span>All-in range</span><span>$20,650 to 27,140</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="wrap footer-cta">
+      <span class="eyebrow">Start Here</span>
+      <h2 class="display display-lg reveal" style="margin-top:1.25rem">Pick your tier. Get your estimate.</h2>
+      <div class="footer-cta-row">
+        <p>Choose a Finish Pack in the quote form and we'll send you a preliminary price range within 24 hours.</p>
+        <a href="quote.html" class="btn btn--paper">Get your quote <span class="arrow">→</span></a>
+      </div>
+    </div>
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <span class="wordmark"><img src="assets/kc-logo-on-dark.svg" alt="Kennedy Construction" /></span>
+        <p>Bathroom remodeling made simple</p>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="finish-packs.html">Finish Packs</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Start</h4>
+        <ul>
+          <li><a href="quote.html">Get your quote</a></li>
+          <li><a href="finish-packs.html">Compare Finish Packs</a></li>
+          <li><a href="contact.html">Ask a question</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Guides</h4>
+        <ul>
+          <li><a href="bathroom-remodel-cost-chicago.html">Bathroom remodel cost</a></li>
+          <li><a href="master-bathroom-remodel-chicago.html">Master bathroom remodel</a></li>
+          <li><a href="tub-to-shower-conversion-chicago.html">Tub-to-shower conversion</a></li>
+          <li><a href="areas-we-serve.html">Areas we serve</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:support@kennedyconstructionco.com">support@kennedyconstructionco.com</a></li>
+          <li>Chicago, Illinois</li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <span>© 2026 Kennedy Construction. All rights reserved.</span>
+      <span class="footer-legal"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></span>
+      <span>Licensed General Contractor, State of Illinois</span>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

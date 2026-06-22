@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bathroom Remodel Chicago | Kennedy Construction</title>
+  <meta name="description" content="Chicago bathroom remodeling by a licensed GC. Build your estimate online and get a reviewed quote in 24 hours, no site visit. Finish Packs from $15K to $37K." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://api.fontshare.com" />
+  <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* ----- Hero (full-bleed, Phase 2 · Option A "Editorial Stagger", locked 2026-06-12) -----
+       Choreography: keyline sweeps left→right → eyebrow fades up →
+       headline reveals line by line from masks → lede + CTA rise →
+       photo cross-fades in beneath the text (page opens on solid
+       charcoal so the words land first) → nav drops last.
+       Vignette/top-cap scrim removed in favor of one flat bottom-up
+       gradient. Nav-over-image AA: re-measure against final photo. */
+    .hero-bleed {
+      position: relative;
+      min-height: clamp(36rem, 88vh, 62rem);
+      display: flex;
+      align-items: flex-end;
+      color: var(--linen);
+      background: var(--charcoal); /* solid base; photo fades in over it */
+    }
+    .hero-bleed-media {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      opacity: 0;
+      animation: heroImg 1.6s ease 1.5s forwards;
+    }
+    .hero-bleed-media img { transform: scale(1.05); animation: heroImgScale 2.4s cubic-bezier(0.16,1,0.3,1) 1.5s forwards; }
+    .hero-bleed-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      /* flat gradient, no vignette / no layered top cap */
+      background: linear-gradient(to top,
+        rgba(46,41,38,0.94) 0%,
+        rgba(46,41,38,0.80) 40%,
+        rgba(46,41,38,0.55) 100%);
+    }
+    @keyframes heroImg { to { opacity: 1; } }
+    @keyframes heroImgScale { to { transform: scale(1); } }
+    .hero-bleed-content {
+      position: relative;
+      width: 100%;
+      padding-top: 9rem;
+      padding-bottom: clamp(2.5rem, 5vw, 4rem);
+    }
+    .hero-keyline {
+      height: 1px;
+      background: var(--hairline-light);
+      transform: scaleX(0);
+      transform-origin: left center;
+      animation: keyline 1.1s cubic-bezier(0.77,0,0.18,1) 0.15s forwards;
+      margin-bottom: 1.25rem;
+    }
+    @keyframes keyline { to { transform: scaleX(1); } }
+    .hero-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: clamp(1.75rem, 3vw, 2.75rem);
+    }
+    /* hero overlay text: solid/high-alpha linen only over the
+       flat gradient's darkest zone */
+    .hero-bleed .eyebrow { color: var(--linen); }
+    .hero-bleed .caption { color: rgba(245,241,236,0.9); }
+    .stage {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: stageUp 0.9s cubic-bezier(0.16,1,0.3,1) forwards;
+    }
+    .stage--1 { animation-delay: 0.45s; }
+    .stage--2 { animation-delay: 1.15s; }
+    .stage--3 { animation-delay: 1.35s; }
+    @keyframes stageUp { to { opacity: 1; transform: none; } }
+    .hero-bleed h1 {
+      max-width: 14ch;
+      font-size: clamp(3rem, 7vw, 6.5rem);
+    }
+    /* overflow:hidden powers the slide-up reveal; padding gives descenders
+       (q, comma, period) room inside the clip box, negative margin keeps the
+       tight line spacing unchanged */
+    .hl-line { display: block; overflow: hidden; padding-bottom: 0.15em; margin-bottom: -0.15em; }
+    .hl-line > span {
+      display: block;
+      transform: translateY(110%);
+      animation: lineUp 1s cubic-bezier(0.16,1,0.3,1) forwards;
+    }
+    .hl-line:nth-child(1) > span { animation-delay: 0.55s; }
+    .hl-line:nth-child(2) > span { animation-delay: 0.7s; }
+    @keyframes lineUp { to { transform: translateY(0); } }
+    .site-header {
+      transform: translateY(-100%);
+      animation: navDrop 0.8s cubic-bezier(0.16,1,0.3,1) 2.1s forwards;
+    }
+    @keyframes navDrop { to { transform: translateY(0); } }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-bleed-media, .hero-bleed-media img, .hero-keyline,
+      .stage, .hl-line > span, .site-header {
+        animation: none;
+        opacity: 1;
+        transform: none;
+      }
+    }
+    .hero-row {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: clamp(2rem, 5vw, 6rem);
+      align-items: end;
+      margin-top: clamp(1.75rem, 3vw, 2.75rem);
+    }
+    .hero-row .lede { max-width: 44ch; color: rgba(245,241,236,0.92); }
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-top: 2.25rem;
+    }
+
+    /* ----- Philosophy / How It Works (Sandstone, reversed out 2026-06-12) -----
+       Was charcoal; Tyler: dark hero into dark section felt stark.
+       Sandstone blocks the section against the Linen page body. */
+    .philosophy {
+      background: var(--sandstone);
+      color: var(--ink);
+      margin-top: 0; /* hero flows straight into the Sandstone block; Linen gap band removed 2026-06-12 */
+      padding: clamp(5rem, 10vw, 9rem) 0;
+    }
+    .philosophy-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: clamp(3rem, 6vw, 7rem);
+      align-items: center;
+    }
+    .philosophy .display-md { margin-top: 1.25rem; max-width: 18ch; }
+    .philosophy .body-muted { color: var(--ink-soft); }
+    /* Step numbers: General Sans upright (not the serif-italic .num default,
+       retired site-wide per Session 11). Functional wayfinding for the process. */
+    .philosophy .num {
+      font-family: var(--sans);
+      font-style: normal;
+      font-weight: 600;
+      font-size: 1.5rem;
+      line-height: 1.2;
+      color: var(--fieldstone);
+    }
+    /* Device placeholder for the future configurator demo loop.
+       Honest frame, no fake UI. Post-MVP: replace inner panel with
+       a muted, lazy-loaded loop of the real /quote configurator
+       (reduced-motion fallback: static screenshot).
+       Cropped: only the top ~3/4 of the phone shows; the bottom
+       is cut by the figure edge so the device renders larger. */
+    .demo-device {
+      aspect-ratio: 4 / 5;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .demo-phone {
+      width: min(22rem, 88%);
+      aspect-ratio: 9 / 18;
+      margin-top: clamp(2rem, 4vw, 3.5rem);
+      margin-bottom: -25%;
+      border: 1px solid var(--clay-border);
+      border-bottom: 0;
+      border-radius: 2.25rem 2.25rem 0 0;
+      background: var(--linen);
+      padding: 0.75rem 0.75rem 0;
+      display: flex;
+    }
+    .demo-screen {
+      flex: 1;
+      border-radius: 1.625rem 1.625rem 0 0;
+      background: rgba(46,41,38,0.04);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      text-align: center;
+      padding: 1.5rem;
+    }
+    .demo-screen .eyebrow { color: var(--ada-copper); }
+    .demo-screen p { font-size: 0.8125rem; color: var(--ink-soft); max-width: 18ch; }
+    .philosophy-list { margin-top: 2.5rem; }
+    .philosophy-item {
+      display: grid;
+      grid-template-columns: 2.75rem 1fr;
+      gap: 1rem;
+      padding: 1.5rem 0;
+      border-top: 1px solid var(--clay-border);
+    }
+    .philosophy-item h3 {
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      font-weight: 500;
+      margin-bottom: 0.375rem;
+    }
+    .philosophy-item p { font-size: 0.9375rem; color: var(--ink-soft); max-width: 50ch; }
+
+    /* ----- Packs index -----
+       2026-06-12: swatches removed (Tyler); rows get inner l/r
+       padding so the hover surface doesn't kiss the content. */
+    .packs-intro {
+      max-width: 56ch;
+      margin-top: 1.25rem;
+      color: var(--ink-soft);
+    }
+    .pack-row {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr auto;
+      gap: clamp(1.25rem, 3vw, 3rem);
+      align-items: center;
+      padding: 2rem 1.5rem;
+      border-top: 1px solid var(--hairline);
+      transition: background 0.3s ease;
+    }
+    .pack-row:last-of-type { border-bottom: 1px solid var(--hairline); }
+    .pack-row:hover { background: var(--paper-deep); }
+    .pack-row h3 {
+      font-family: var(--serif);
+      font-size: clamp(1.5rem, 2.4vw, 2.125rem);
+      font-weight: 400;
+      white-space: nowrap;
+    }
+    .pack-row .desc { font-size: 0.9375rem; color: var(--ink-soft); max-width: 44ch; }
+    /* Slate Blue does categorization per the kit; body-size text on Linen/Sandstone passes AA */
+    .pack-tag {
+      display: inline-block;
+      vertical-align: middle;
+      margin-left: 0.75rem;
+      font-family: var(--sans);
+      font-size: 0.625rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--slate-blue);
+      border: 1px solid var(--slate-blue);
+      border-radius: 999px;
+      padding: 0.25rem 0.625rem;
+    }
+    .pack-row .range {
+      font-size: 0.8125rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--stone);
+      text-align: right;
+    }
+    .pack-row .range strong {
+      display: block;
+      font-family: var(--serif);
+      font-size: 1.375rem;
+      font-weight: 500;
+      letter-spacing: 0;
+      text-transform: none;
+      color: var(--ink);
+      margin-bottom: 0.25rem;
+    }
+
+    /* ----- Quote teaser ----- */
+    .quote-teaser {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(3rem, 6vw, 7rem);
+      align-items: center;
+    }
+    .quote-teaser .display-md { margin-top: 1.25rem; }
+    .quote-teaser blockquote {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: clamp(1.375rem, 2.2vw, 1.875rem);
+      font-weight: 400;
+      line-height: 1.4;
+      max-width: 26ch;
+    }
+    .quote-teaser .attribution {
+      margin-top: 1.75rem;
+      font-size: 0.8125rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--stone);
+    }
+    .quote-teaser-figure { aspect-ratio: 4 / 5; }
+
+    @media (max-width: 991px) {
+      .hero-row, .philosophy-grid, .quote-teaser { grid-template-columns: 1fr; }
+      .hero-row { gap: 0; }
+      .pack-row { grid-template-columns: 1fr; gap: 0.875rem; padding: 1.75rem 1.25rem; }
+      .pack-row .range { text-align: left; }
+    }
+
+    @media (max-width: 767px) {
+      .hero-bleed {
+        min-height: 36rem;
+        min-height: 94svh; /* svh: stable under the mobile URL bar */
+      }
+      .hero-bleed-content {
+        padding-top: 6.5rem; /* mobile header is 4.25rem */
+        padding-bottom: 2rem;
+      }
+      .hero-meta { margin-bottom: 1.5rem; }
+      .hero-bleed h1 { font-size: clamp(2.5rem, 11vw, 3rem); }
+      .hero-actions { margin-top: 1.75rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header site-header--dark">
+    <div class="wrap header-inner">
+      <a href="index.html" class="wordmark">
+        <img class="logo-light" src="assets/kc-logo-on-light.svg" alt="Kennedy Construction" />
+        <img class="logo-dark" src="assets/kc-logo-on-dark.svg" alt="Kennedy Construction" />
+      </a>
+      <nav class="nav">
+        <a href="index.html" class="is-active">Home</a>
+        <a href="about.html">About</a>
+        <a href="finish-packs.html">Finish Packs</a>
+        <a href="contact.html">Contact</a>
+        <a href="quote.html" class="btn btn--ghost">Get your quote <span class="arrow">→</span></a>
+      </nav>
+      <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Site">
+    <a href="index.html" class="is-active">Home</a>
+    <a href="about.html">About</a>
+    <a href="finish-packs.html">Finish Packs</a>
+    <a href="contact.html">Contact</a>
+    <a href="quote.html" class="btn btn--paper">Get your quote <span class="arrow">→</span></a>
+  </nav>
+
+  <!-- HERO · Option A "Editorial Stagger" -->
+  <section class="hero-bleed">
+    <div class="hero-bleed-media">
+      <img src="assets/hero-bathroom.jpg" alt="Modern remodeled bathroom with a freestanding tub and walnut floating vanity" />
+    </div>
+    <div class="wrap hero-bleed-content">
+      <div class="hero-keyline"></div>
+      <div class="hero-meta stage stage--1">
+        <span class="eyebrow">Bathroom Remodeling · Chicago, Illinois</span>
+        <span class="caption">Licensed &amp; insured general contractor</span>
+      </div>
+      <h1 class="display display-xl">
+        <span class="hl-line"><span>Your bathroom remodel,</span></span>
+        <span class="hl-line"><span>quoted in 24 hours.</span></span>
+      </h1>
+      <div class="hero-row">
+        <p class="lede stage stage--2">Build your estimate online and watch the price range update as you go, with labor, materials, and our flat project fee each on its own line. A licensed GC then reviews every project personally, all before we ever set foot in your home.</p>
+        <div>
+          <div class="hero-actions stage stage--3">
+            <a href="quote.html" class="btn btn--paper">Get your quote <span class="arrow">→</span></a>
+            <span class="caption">About five minutes.<br />No account needed.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHILOSOPHY -->
+  <section class="philosophy">
+    <div class="wrap philosophy-grid">
+      <div class="demo-device reveal">
+        <div class="demo-phone">
+          <div class="demo-screen">
+            <span class="eyebrow">[Demo · TK]</span>
+            <p>Looping demo of the real quote configurator lands here post-MVP. No fake UI before then.</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <span class="eyebrow">How It Works</span>
+        <h2 class="display display-md reveal">How the estimate works.</h2>
+        <div class="philosophy-list">
+          <div class="philosophy-item reveal">
+            <span class="num">1</span>
+            <div>
+              <h3>Tell us about your bathroom</h3>
+              <p>Room type, finish tier, scope. About five minutes online, no account needed.</p>
+            </div>
+          </div>
+          <div class="philosophy-item reveal">
+            <span class="num">2</span>
+            <div>
+              <h3>Watch your range build in real time</h3>
+              <p>Every choice updates a live price range: labor, materials, and our flat 18% project fee on its own line. No black box.</p>
+            </div>
+          </div>
+          <div class="philosophy-item reveal">
+            <span class="num">3</span>
+            <div>
+              <h3>Lock it in, then talk it through</h3>
+              <p>Happy with the range? Lock your estimate and book a call with our licensed GC to review your project and material options. <!-- [TK · intake] step 3 wording pending final intake flow (review/consult sequencing, Zoom vs. walkthrough) --></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINISH PACKS INDEX -->
+  <section class="section wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">The Finish Packs</span>
+        <h2 class="display display-md reveal">Pick your tier. Dial in<br />the details later.</h2>
+        <p class="packs-intro reveal">Our Finish Packs give you a starting budget for your remodel. Pick Essential, Mid-Range, or Premium to anchor your estimate. During your consultation, our team walks you through the material options in your tier and shows you what upgrading or swapping looks like. Packs cover your materials; labor is priced separately, set by your space.</p>
+      </div>
+      <a href="finish-packs.html" class="btn btn--ghost">Explore the packs <span class="arrow">→</span></a>
+    </div>
+
+    <a class="pack-row reveal" href="finish-packs.html#essential">
+      <h3>Essential</h3>
+      <p class="desc">Clean, durable finishes from stocked SKUs. Honest and quiet. A practical refresh without overbuilding.</p>
+      <!-- All-in ranges assume a standard tub bathroom (representative). Shared $20,650 floor across packs is expected: labor + materials floor is shared, the pack moves the ceiling. Derived from master-profile section 9. -->
+      <div class="range"><strong>$20,650 to $24,780</strong> All-in, typical</div>
+    </a>
+    <a class="pack-row reveal" href="finish-packs.html#mid-range">
+      <h3>Mid-Range <span class="pack-tag">Most chosen</span></h3>
+      <p class="desc">Larger-format porcelain, solid-surface counters, brand-name fittings.</p>
+      <div class="range"><strong>$20,650 to $27,140</strong> All-in, typical</div>
+    </a>
+    <a class="pack-row reveal" href="finish-packs.html#premium">
+      <h3>Premium</h3>
+      <p class="desc">Natural stone or hand-glazed tile, custom vanity, mixed metals. Designer-led, for a room that feels different.</p>
+      <div class="range"><strong>$20,650 to $30,680</strong> All-in, typical</div>
+    </a>
+  </section>
+
+  <!-- QUOTE TEASER / ABOUT -->
+  <section class="section wrap">
+    <div class="quote-teaser">
+      <div>
+        <span class="eyebrow">Why Kennedy Construction</span>
+        <h2 class="display display-sm reveal" style="margin-top:1.25rem; max-width:18ch;">Built different than the contractors you've dealt with before.</h2>
+        <p class="reveal" style="margin-top:1.5rem; color:var(--ink-soft); max-width:44ch;">Most contractors won't talk numbers until they've visited your home, sometimes twice. We send you a preliminary estimate within 24 hours. One licensed GC manages every project personally, with a clear process from first quote to final walkthrough. Curious about pricing? See <a href="bathroom-remodel-cost-chicago.html" style="text-decoration:underline">what a bathroom remodel costs in Chicago</a>.</p>
+        <div class="hero-actions">
+          <a href="about.html" class="btn btn--ghost">About our process <span class="arrow">→</span></a>
+        </div>
+      </div>
+      <figure class="quote-teaser-figure reveal-img">
+        <img src="https://images.unsplash.com/photo-1564540583246-934409427776?q=80&w=1400&auto=format&fit=crop" alt="Marble double vanity with brass mirrors" />
+      </figure>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="wrap footer-cta">
+      <span class="eyebrow">Start Here</span>
+      <h2 class="display display-lg reveal" style="margin-top:1.25rem">Ready to find out what your bathroom costs?</h2>
+      <div class="footer-cta-row">
+        <p>Fill out the quote form. Five minutes now saves you weeks of guessing. Our licensed GC reviews every submission personally.</p>
+        <a href="quote.html" class="btn btn--paper">Get your quote <span class="arrow">→</span></a>
+      </div>
+    </div>
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <span class="wordmark"><img src="assets/kc-logo-on-dark.svg" alt="Kennedy Construction" /></span>
+        <p>Bathroom remodeling made simple</p>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="finish-packs.html">Finish Packs</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Start</h4>
+        <ul>
+          <li><a href="quote.html">Get your quote</a></li>
+          <li><a href="finish-packs.html">Compare Finish Packs</a></li>
+          <li><a href="contact.html">Ask a question</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Guides</h4>
+        <ul>
+          <li><a href="bathroom-remodel-cost-chicago.html">Bathroom remodel cost</a></li>
+          <li><a href="master-bathroom-remodel-chicago.html">Master bathroom remodel</a></li>
+          <li><a href="tub-to-shower-conversion-chicago.html">Tub-to-shower conversion</a></li>
+          <li><a href="areas-we-serve.html">Areas we serve</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:support@kennedyconstructionco.com">support@kennedyconstructionco.com</a></li>
+          <li>Chicago, Illinois</li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <span>© 2026 Kennedy Construction. All rights reserved.</span>
+      <span class="footer-legal"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></span>
+      <span>Licensed General Contractor, State of Illinois</span>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

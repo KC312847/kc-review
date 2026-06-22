@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bathroom Remodel Cost in Chicago | Kennedy Construction</title>
+  <meta name="description" content="What a bathroom remodel really costs in Chicago, by scope. Finish Packs from $15K to $37K, custom priced separately. Get a real preliminary estimate in 24 hours, no site visit." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://api.fontshare.com" />
+  <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* ---- Page-specific layout for the cost page. Tokens only from brand-kit-v2
+       (consumed via the CSS vars in styles.css). Mirrors finish-packs.html
+       patterns so the Phase 3 port is uniform.
+
+       RULE ALIGNMENT: .wrap draws the gutter with padding-left/right, so a
+       border placed on a .wrap element sits one gutter OUTSIDE the content on
+       each side. To keep every rule in line with the content, ruled blocks are
+       inner elements nested inside a plain `.wrap` section (so the border spans
+       the content column, not the padded box). ---- */
+    .page-hero { padding-top: clamp(9rem, 16vw, 13rem); }
+    .page-hero h1 { max-width: 16ch; margin-top: 1.25rem; }
+    .page-hero-row {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: clamp(2rem, 5vw, 6rem);
+      align-items: end;
+      margin-top: clamp(2rem, 4vw, 3.5rem);
+      padding-bottom: clamp(2.5rem, 5vw, 4rem);
+      border-bottom: 1px solid var(--hairline);
+    }
+    .page-hero-row .lede { max-width: 46ch; }
+
+    /* Editorial heading-left / copy-right section.
+       Inner block (not .wrap) so its border-bottom aligns to the content. */
+    .cost-section {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: clamp(2rem, 6vw, 6rem);
+      padding-top: clamp(4rem, 8vw, 7rem);
+      padding-bottom: clamp(4rem, 8vw, 7rem);
+      border-bottom: 1px solid var(--hairline);
+    }
+    .cost-section-head .display-md { margin-top: 1.25rem; max-width: 15ch; }
+    .cost-section-body p { color: var(--ink-soft); margin-bottom: 1.25rem; max-width: 62ch; }
+    .cost-section-body p:last-child { margin-bottom: 0; }
+
+    /* Finish Pack budget anchors */
+    .tier-row {
+      display: grid;
+      grid-template-columns: 13rem 1fr;
+      gap: 1.5rem;
+      padding: 1.25rem 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .tier-row:first-of-type { border-top: 1px solid var(--hairline); }
+    .tier-name {
+      font-family: var(--serif);
+      font-size: 1.375rem;
+      color: var(--ink);
+    }
+    .tier-name span {
+      display: block;
+      font-family: var(--sans);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--slate-blue);
+      margin-top: 0.4rem;
+    }
+    .tier-row p { color: var(--ink-soft); max-width: 52ch; }
+
+    /* Receipt panel (mirrors .fee-math from finish-packs) */
+    .cost-receipt {
+      background: var(--linen);
+      border: 1px solid var(--clay-border);
+      padding: 2.5rem;
+      margin-top: 2rem;
+    }
+    .cost-receipt h3 {
+      font-size: 0.6875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: var(--ada-copper);
+      margin-bottom: 1.75rem;
+    }
+    .cost-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.875rem 0;
+      border-bottom: 1px solid var(--clay-border);
+      font-size: 0.9375rem;
+    }
+    .cost-line span:first-child { color: var(--ink-soft); }
+    .cost-line span:last-child { font-family: var(--serif); font-size: 1.0625rem; }
+    .cost-line--total { border-bottom: 0; padding-top: 1.25rem; }
+    .cost-line--total span { font-weight: 550; color: var(--ink); }
+    .cost-line--total span:last-child { font-size: 1.5rem; color: var(--ada-copper); }
+
+    /* FAQ inner block so its rules align to the content column.
+       (.faq-items carry the rules; the wrapper just sets vertical rhythm.) */
+    .faq {
+      padding-top: clamp(4rem, 8vw, 7rem);
+      padding-bottom: clamp(4rem, 8vw, 7rem);
+    }
+    .faq .display-md { max-width: 18ch; margin-top: 1.25rem; margin-bottom: clamp(2.5rem, 5vw, 3.5rem); }
+    .faq-item { padding: 1.75rem 0; border-bottom: 1px solid var(--hairline); }
+    .faq-item:first-of-type { border-top: 1px solid var(--hairline); }
+    .faq-item h3 { font-family: var(--serif); font-size: 1.3125rem; font-weight: 400; color: var(--ink); }
+    .faq-item p { color: var(--ink-soft); margin-top: 0.875rem; max-width: 70ch; }
+
+    @media (max-width: 991px) {
+      .page-hero-row, .cost-section { grid-template-columns: 1fr; }
+      .tier-row { grid-template-columns: 1fr; gap: 0.5rem; }
+    }
+  </style>
+
+  <!-- FAQ structured data (matches the visible FAQ below) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type": "Question", "name": "How much does a bathroom remodel cost in Chicago?", "acceptedAnswer": {"@type": "Answer", "text": "Most projects fall between our Essential and Premium Finish Packs, roughly $15,000 to $37,000, with custom projects priced separately. The online estimate gives you a real range for your specific bathroom in 24 hours."}},
+      {"@type": "Question", "name": "Why don't you post one flat price?", "acceptedAnswer": {"@type": "Answer", "text": "Every bathroom is different. A flat price is either padded to cover the unknowns or it balloons with change orders. Finish Packs give you an honest range, and the estimate refines it."}},
+      {"@type": "Question", "name": "Does the estimate cost anything?", "acceptedAnswer": {"@type": "Answer", "text": "No. The preliminary estimate is free, and you get it without a site visit."}},
+      {"@type": "Question", "name": "What's included in the price?", "acceptedAnswer": {"@type": "Answer", "text": "We separate labor, materials, and our 18% project fee onto their own lines so you always see where your money goes."}}
+    ]
+  }
+  </script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="index.html" class="wordmark">
+        <img class="logo-light" src="assets/kc-logo-on-light.svg" alt="Kennedy Construction" />
+        <img class="logo-dark" src="assets/kc-logo-on-dark.svg" alt="Kennedy Construction" />
+      </a>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="finish-packs.html">Finish Packs</a>
+        <a href="contact.html">Contact</a>
+        <a href="quote.html" class="btn btn--ghost">Get your quote <span class="arrow">→</span></a>
+      </nav>
+      <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Site">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="finish-packs.html">Finish Packs</a>
+    <a href="contact.html">Contact</a>
+    <a href="quote.html" class="btn btn--paper">Get your quote <span class="arrow">→</span></a>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero wrap">
+    <span class="eyebrow reveal">Bathroom Remodel Cost · Chicago</span>
+    <h1 class="display display-lg reveal">What a bathroom remodel costs in Chicago.</h1>
+    <div class="page-hero-row">
+      <p class="lede reveal">Most Chicago contractors won't give you a number until someone has been to your house. We do it the other way around. Here is what a bathroom remodel actually costs, so you can plan before you commit to anything.</p>
+      <span class="caption reveal">Want the number for your bathroom?<br /><a href="quote.html" style="text-decoration:underline">Get your quote</a> in 24 hours.</span>
+    </div>
+  </section>
+
+  <!-- IN-PAGE NAV (sticky, sits under the hero rule) -->
+  <nav class="pack-nav" aria-label="On this page">
+    <div class="wrap pack-nav-inner">
+      <a href="#drivers">Price drivers</a>
+      <a href="#packs">Finish Packs</a>
+      <a href="#breakdown">The breakdown</a>
+      <a href="#small-baths">Small baths</a>
+      <a href="#permits">Permits</a>
+      <a href="#faq">FAQ</a>
+    </div>
+  </nav>
+
+  <!-- WHAT DRIVES THE NUMBER -->
+  <section id="drivers" class="wrap">
+    <div class="cost-section">
+      <div class="cost-section-head">
+        <span class="eyebrow reveal">What Drives the Number</span>
+        <h2 class="display display-md reveal">A few things move the price more than anything else.</h2>
+      </div>
+      <div class="cost-section-body">
+        <p class="reveal">Bathroom cost in Chicago tracks with the size of the room, whether the layout changes, the finishes you pick, and what we find behind the walls. Older Chicago homes often hide outdated plumbing or moisture damage under decades-old tile, which is why one flat price up front is usually either padded or destined to balloon.</p>
+        <p class="reveal">We handle that differently. We separate labor from materials and trade work, so you see exactly where your money goes instead of trusting one lump number.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINISH PACK BUDGET ANCHORS -->
+  <section id="packs" class="wrap">
+    <div class="cost-section">
+      <div class="cost-section-head">
+        <span class="eyebrow reveal">By Budget Tier</span>
+        <h2 class="display display-md reveal">Three Finish Packs, three budget ranges.</h2>
+      </div>
+      <div class="cost-section-body">
+        <div class="tier-row reveal">
+          <div class="tier-name">Essential<span>Quality Basics</span></div>
+          <p>A clean, well-built remodel with durable, straightforward finishes. The starting point for most projects.</p>
+        </div>
+        <div class="tier-row reveal">
+          <div class="tier-name">Mid-Range<span>Most Chosen</span></div>
+          <p>Better tile, better fixtures, more room to make the space your own. Where most homeowners land.</p>
+        </div>
+        <div class="tier-row reveal">
+          <div class="tier-name">Premium<span>Designer-Led</span></div>
+          <p>Custom work and high-end materials for a primary bath you plan to keep for years. Runs to around $37,000, with fully custom builds priced at your site visit.</p>
+        </div>
+        <p class="reveal" style="color:var(--ink-soft); margin-top:1.5rem; max-width:62ch;">Pricing across the three tiers runs from about $15,000 to $37,000, with fully custom builds priced at your site visit. See the full breakdown on our <a href="finish-packs.html" style="text-decoration:underline">Finish Packs page</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW THE PRICE READS -->
+  <section id="breakdown" class="wrap">
+    <div class="cost-section">
+      <div class="cost-section-head">
+        <span class="eyebrow reveal">How the Price Reads</span>
+        <h2 class="display display-md reveal">Labor, materials, and our project fee, each on its own line.</h2>
+      </div>
+      <div class="cost-section-body">
+        <p class="reveal">Labor is set by the space. Materials are chosen in your Finish Pack range, billed at cost. The 18% project fee applies to your labor and materials total and covers the design of your project, sourcing and delivery of every material, and the scheduling and oversight of every trade. You see all three as separate lines, so nothing is hidden inside a single number.</p>
+        <div class="cost-receipt reveal">
+          <h3>How a standard tub bath reads</h3>
+          <!-- [TK & Justin] Figures derived from master-profile section 9 confirmed ranges: Standard (tub) labor $14k-16k; Mid-Range materials at cost $3.5k-7k; 18% project fee on the labor+materials total. Confirm representative example before launch. -->
+          <div class="cost-line"><span>Labor, set by the space</span><span>$14,000 to 16,000</span></div>
+          <div class="cost-line"><span>Materials (Mid-Range, at cost)</span><span>$3,500 to 7,000</span></div>
+          <div class="cost-line"><span>Project fee, 18% of the total</span><span>$3,150 to 4,140</span></div>
+          <div class="cost-line cost-line--total"><span>All-in range</span><span>$20,650 to 27,140</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SMALL BATHROOMS -->
+  <section id="small-baths" class="wrap">
+    <div class="cost-section">
+      <div class="cost-section-head">
+        <span class="eyebrow reveal">Small Bathrooms</span>
+        <h2 class="display display-md reveal">A smaller room still has to be done right.</h2>
+      </div>
+      <div class="cost-section-body">
+        <p class="reveal">Smaller bathrooms generally start in our Essential range. The footprint is smaller, but the same plumbing, waterproofing, and tile work still has to be done right, which is what protects the project for years.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PERMITS -->
+  <section id="permits" class="wrap">
+    <div class="cost-section">
+      <div class="cost-section-head">
+        <span class="eyebrow reveal">Permits</span>
+        <h2 class="display display-md reveal">We handle the permit process.</h2>
+      </div>
+      <div class="cost-section-body">
+        <p class="reveal">Permit requirements differ across the city and the suburbs, and that affects both cost and timeline. We handle the permit process either way and tell you up front what your project needs.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="wrap">
+    <div class="faq">
+      <span class="eyebrow reveal">Common Questions</span>
+      <h2 class="display display-md reveal">Bathroom remodel cost, answered.</h2>
+      <div class="faq-item reveal">
+        <h3>How much does a bathroom remodel cost in Chicago?</h3>
+        <p>Most projects fall between our Essential and Premium Finish Packs, roughly $15,000 to $37,000, with custom projects priced separately. The online estimate gives you a real range for your specific bathroom in 24 hours.</p>
+      </div>
+      <div class="faq-item reveal">
+        <h3>Why don't you post one flat price?</h3>
+        <p>Every bathroom is different. A flat price is either padded to cover the unknowns or it balloons with change orders. Finish Packs give you an honest range, and the estimate refines it.</p>
+      </div>
+      <div class="faq-item reveal">
+        <h3>Does the estimate cost anything?</h3>
+        <p>No. The preliminary estimate is free, and you get it without a site visit.</p>
+      </div>
+      <div class="faq-item reveal">
+        <h3>What's included in the price?</h3>
+        <p>We separate labor, materials, and our 18% project fee onto their own lines so you always see where your money goes.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="wrap footer-cta">
+      <span class="eyebrow">See Your Number</span>
+      <h2 class="display display-lg reveal" style="margin-top:1.25rem">A real range for your bathroom, in 24 hours.</h2>
+      <div class="footer-cta-row">
+        <p>Our online estimate walks you through your project and sends a preliminary price range within 24 hours. No site visit, no sales call.</p>
+        <a href="quote.html" class="btn btn--paper">Get your quote <span class="arrow">→</span></a>
+      </div>
+    </div>
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <span class="wordmark"><img src="assets/kc-logo-on-dark.svg" alt="Kennedy Construction" /></span>
+        <p>Bathroom remodeling made simple</p>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="finish-packs.html">Finish Packs</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Start</h4>
+        <ul>
+          <li><a href="quote.html">Get your quote</a></li>
+          <li><a href="finish-packs.html">Compare Finish Packs</a></li>
+          <li><a href="contact.html">Ask a question</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Guides</h4>
+        <ul>
+          <li><a href="bathroom-remodel-cost-chicago.html">Bathroom remodel cost</a></li>
+          <li><a href="master-bathroom-remodel-chicago.html">Master bathroom remodel</a></li>
+          <li><a href="tub-to-shower-conversion-chicago.html">Tub-to-shower conversion</a></li>
+          <li><a href="areas-we-serve.html">Areas we serve</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:support@kennedyconstructionco.com">support@kennedyconstructionco.com</a></li>
+          <li>Chicago, Illinois</li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <span>© 2026 Kennedy Construction. All rights reserved.</span>
+      <span class="footer-legal"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></span>
+      <span>Licensed General Contractor, State of Illinois</span>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Kennedy Construction | Chicago Bathroom Remodel</title>
+  <meta name="description" content="Family-owned bathroom remodeling in Chicago. A licensed GC with 10+ years of experience. Transparent pricing on every project." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://api.fontshare.com" />
+  <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .page-hero { padding-top: clamp(9rem, 16vw, 13rem); }
+    .page-hero h1 { max-width: 14ch; margin-top: 1.25rem; }
+    .page-hero-row {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: clamp(2rem, 5vw, 6rem);
+      align-items: end;
+      margin-top: clamp(2rem, 4vw, 3.5rem);
+      padding-bottom: clamp(2.5rem, 5vw, 4rem);
+    }
+    .page-hero-row .lede { max-width: 42ch; }
+    .page-hero-row .caption { text-align: right; }
+
+    .about-hero-figure { margin-top: 0; }
+    .about-hero-figure figcaption { padding-top: 0.75rem; }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: clamp(3rem, 6vw, 7rem);
+    }
+    .story-grid .sticky-label { position: sticky; top: 8rem; align-self: start; }
+    .story-grid .display-sm { margin-top: 1.25rem; max-width: 20ch; }
+    .story-copy p { margin-bottom: 1.5rem; color: var(--ink-soft); }
+    .story-copy p:first-child {
+      font-family: var(--serif);
+      font-size: clamp(1.25rem, 1.9vw, 1.625rem);
+      line-height: 1.5;
+      font-weight: 400;
+      color: var(--ink);
+    }
+    .story-copy p:first-child::first-letter {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 3.2em;
+      float: left;
+      line-height: 0.85;
+      padding-right: 0.12em;
+      color: var(--bronze);
+    }
+
+    /* Founders: alternating portrait + bio rows. Image left for the first,
+       image right for the second. Controlled portrait width keeps the 4:5
+       photo elegant instead of a full-column block. */
+    .founders {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(3.5rem, 7vw, 6rem);
+      margin-top: clamp(2.5rem, 5vw, 4rem);
+    }
+    .founder {
+      display: grid;
+      grid-template-columns: 1fr clamp(14rem, 26vw, 19rem);
+      gap: clamp(2rem, 5vw, 4.5rem);
+      align-items: center;
+    }
+    .founder .founder-media { order: 2; } /* image right, copy left for both */
+    .founder .photo-tk {
+      aspect-ratio: 4 / 5;
+      background: var(--paper-deep);
+      border: 1px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8125rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--stone);
+    }
+    .founder h3 {
+      font-family: var(--serif);
+      font-size: 1.75rem;
+      font-weight: 500;
+    }
+    .founder .role {
+      font-size: 0.6875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--slate-blue);
+      margin-top: 0.5rem;
+    }
+    .founder p { font-size: 0.9375rem; color: var(--ink-soft); margin-top: 1rem; max-width: 52ch; }
+
+    .values { border-top: 1px solid var(--hairline); }
+    .value-row {
+      display: grid;
+      grid-template-columns: 4rem 16rem 1fr;
+      gap: clamp(1.25rem, 3vw, 3rem);
+      padding: 2.25rem 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .value-row h3 { font-family: var(--serif); font-size: 1.5rem; font-weight: 500; }
+    .value-row p { font-size: 0.9375rem; color: var(--ink-soft); max-width: 56ch; }
+
+    /* Our Process: each step's icon "stamps in" (scales up + lights to copper)
+       as it scrolls into view, driven by the reveal IntersectionObserver.
+       Replaces the old scroll-position fill line (which could miss on load and
+       lit nodes out of sync). No connecting line. Reduced-motion shows every
+       node lit. 2026-06-15 */
+    .process {
+      background: var(--charcoal);
+      color: var(--paper);
+      margin-top: clamp(4.5rem, 9vw, 8rem);
+      padding: clamp(5rem, 10vw, 8rem) 0;
+    }
+    /* eyebrow on charcoal: ADA Copper fails (1.97:1); Light Copper passes (5.35:1), matches footer */
+    .process .eyebrow { color: var(--lt-copper); }
+    .process .display-md { margin-top: 1.25rem; max-width: 18ch; }
+    .process-track { margin-top: 3.5rem; }
+    .process-steps { list-style: none; display: flex; flex-direction: column; gap: clamp(2.25rem, 4vw, 3.25rem); }
+    .process-step { display: grid; grid-template-columns: 4.5rem 1fr; gap: clamp(1.5rem, 3vw, 2.25rem); align-items: start; }
+    .process-node {
+      width: 4.5rem;
+      height: 4.5rem;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--charcoal);
+      border: 2px solid rgba(245,241,236,0.18);
+      color: rgba(245,241,236,0.35);
+      transform: scale(0.86);
+      transition: transform 0.6s cubic-bezier(0.16,1,0.3,1), border-color 0.6s ease, color 0.6s ease, box-shadow 0.6s ease;
+    }
+    .process-node i { font-size: 2rem; line-height: 1; }
+    /* icon stamps in as its step reveals: scales to full, lights to copper,
+       gains a soft copper halo */
+    .process-step.is-visible .process-node {
+      transform: scale(1);
+      border-color: var(--lt-copper);
+      color: var(--lt-copper);
+      box-shadow: 0 0 0 6px rgba(193,149,115,0.08);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .process-node { transform: none; transition: none; }
+      .process-step .process-node { border-color: var(--lt-copper); color: var(--lt-copper); box-shadow: none; }
+    }
+    .process-step-body { padding-top: 0.3rem; }
+    .process-label {
+      display: block;
+      font-family: var(--sans);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--lt-copper);
+      margin-bottom: 0.45rem;
+    }
+    .process-step h3 { font-size: 1.125rem; font-weight: 500; margin-bottom: 0.35rem; }
+    .process-step p { font-size: 0.9375rem; line-height: 1.6; color: rgba(245,241,236,0.65); max-width: 56ch; }
+    /* CTA at the end of the spine: a reader who finishes the six steps
+       reaches the quote action without scrolling back up. Dark surface,
+       so the primary CTA is btn--paper (solid linen) per the button
+       system. Aligned to the step bodies (past the spine), not wrap-left. */
+    .process-cta { margin-top: clamp(2.75rem, 5vw, 4rem); padding-left: calc(4.5rem + clamp(1.5rem, 3vw, 2.25rem)); }
+    @media (max-width: 991px) { .process-cta { padding-left: 0; } }
+
+    /* FAQ accordion. Row density mirrors the timeline (1.75rem vertical
+       rhythm, hairline dividers). Question left, plus-to-minus icon right.
+       Smooth reveal via grid-template-rows 0fr -> 1fr (no max-height guess). */
+    .faq-intro { margin-top: 1rem; max-width: 54ch; color: var(--ink-soft); }
+    .faq-list { margin-top: 2.5rem; }
+    .faq-item { border-top: 1px solid var(--hairline); }
+    .faq-item:last-child { border-bottom: 1px solid var(--hairline); }
+    .faq-q {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      padding: 1.75rem 0;
+      background: none;
+      border: 0;
+      text-align: left;
+      cursor: pointer;
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
+      font-weight: 500;
+      line-height: 1.3;
+    }
+    .faq-icon { position: relative; flex: 0 0 auto; width: 1.25rem; height: 1.25rem; }
+    .faq-icon::before, .faq-icon::after {
+      content: "";
+      position: absolute;
+      background: var(--fieldstone);
+      transition: transform 0.3s ease, background 0.3s ease, opacity 0.3s ease;
+    }
+    .faq-icon::before { top: 50%; left: 0; right: 0; height: 2px; transform: translateY(-50%); }
+    .faq-icon::after { left: 50%; top: 0; bottom: 0; width: 2px; transform: translateX(-50%); }
+    .faq-q[aria-expanded="true"] .faq-icon::before { background: var(--ada-copper); }
+    .faq-q[aria-expanded="true"] .faq-icon::after { transform: translateX(-50%) scaleY(0); opacity: 0; }
+    .faq-q:hover .faq-icon::before, .faq-q:hover .faq-icon::after { background: var(--ada-copper); }
+    .faq-a {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.32s ease;
+    }
+    .faq-q[aria-expanded="true"] + .faq-a { grid-template-rows: 1fr; }
+    .faq-a-inner { overflow: hidden; }
+    .faq-a-inner p {
+      margin: 0;
+      padding-bottom: 1.75rem;
+      font-size: 0.9375rem;
+      line-height: 1.6;
+      color: var(--ink-soft);
+      max-width: 64ch;
+    }
+
+    @media (max-width: 991px) {
+      .page-hero-row, .story-grid { grid-template-columns: 1fr; }
+      .page-hero-row .caption { text-align: left; }
+      /* don't pin the Story headline on mobile; let it scroll with the page */
+      .story-grid .sticky-label { position: static; top: auto; }
+      /* Founders stack: portrait on top, capped so it isn't full-width */
+      .founder { grid-template-columns: 1fr; gap: 1.5rem; }
+      .founder .founder-media { order: 0; }
+      .founder-media { max-width: 18rem; }
+      .value-row { grid-template-columns: 3rem 1fr; }
+      .value-row p { grid-column: 2; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="index.html" class="wordmark">
+        <img class="logo-light" src="assets/kc-logo-on-light.svg" alt="Kennedy Construction" />
+        <img class="logo-dark" src="assets/kc-logo-on-dark.svg" alt="Kennedy Construction" />
+      </a>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="about.html" class="is-active">About</a>
+        <a href="finish-packs.html">Finish Packs</a>
+        <a href="contact.html">Contact</a>
+        <a href="quote.html" class="btn btn--ghost">Get your quote <span class="arrow">→</span></a>
+      </nav>
+      <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Site">
+    <a href="index.html">Home</a>
+    <a href="about.html" class="is-active">About</a>
+    <a href="finish-packs.html">Finish Packs</a>
+    <a href="contact.html">Contact</a>
+    <a href="quote.html" class="btn btn--paper">Get your quote <span class="arrow">→</span></a>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero wrap">
+    <span class="eyebrow reveal">About Us</span>
+    <h1 class="display display-lg reveal">Two brothers. One company. Better bathrooms in Chicago.</h1>
+    <div class="page-hero-row">
+      <p class="lede reveal">Kennedy Construction is a family business. Justin runs every project. Tyler built the systems behind the scenes. Together, we're fixing the part of remodeling that most contractors ignore: the experience before construction starts.</p>
+      <span class="caption reveal">Founded in Chicago<br />Licensed &amp; insured GC<br />10+ years in the trade</span>
+    </div>
+    <figure class="about-hero-figure">
+      <div class="reveal-img" style="aspect-ratio:5/2"><img src="https://images.unsplash.com/photo-1563333576-c5c1ccec85fd?q=80&w=2400&auto=format&fit=crop" alt="Chicago skyline along Lake Michigan at golden hour" /></div>
+      <figcaption class="caption">Chicago, the city we build in.</figcaption>
+    </figure>
+  </section>
+
+  <!-- STORY -->
+  <section class="section wrap">
+    <div class="story-grid">
+      <div class="sticky-label">
+        <span class="eyebrow">Our Story</span>
+        <h2 class="display display-sm reveal">Why we started this.</h2>
+      </div>
+      <div class="story-copy">
+        <p class="reveal">Most contractors won't talk numbers until they've visited your home, sometimes twice. We think that's backwards. The price should be part of the first conversation, not the reward for sitting through one.</p>
+        <p class="reveal">So we built our process around the estimate. Fill out our online quote form, and our licensed GC reviews your project and sends a preliminary price range within 24 hours. Labor and materials are separated, so you see where your money goes before any meetings happen.</p>
+        <p class="reveal">We believe a great remodel begins before the first nail gets pulled. When you understand what you're getting, what it costs, and what the timeline looks like, the whole project runs smoother. For you and for us.</p>
+        <p class="reveal">We remodel bathrooms across Chicago and its suburbs, powder rooms to primary suites, for homeowners who want a straight answer before they commit to anything.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOUNDERS -->
+  <section class="section wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Meet the Founders</span>
+        <h2 class="display display-md reveal">The two of us.</h2>
+      </div>
+    </div>
+    <div class="founders">
+      <div class="founder reveal">
+        <div class="founder-media">
+          <div class="photo-tk">[PHOTO TK]</div>
+        </div>
+        <div class="founder-body">
+          <h3>Justin Kennedy</h3>
+          <p class="role">Licensed General Contractor</p>
+          <p>Justin is a Chicago firefighter and a licensed general contractor with over 10 years of remodeling experience. He's gutted and rebuilt hundreds of bathrooms across the city and suburbs.</p>
+          <p>On a Kennedy Construction project, Justin handles everything: the initial consultation, the design walkthrough, material selection guidance, trade coordination, and day-of-construction oversight. Your project manager and your general contractor are the same person.</p>
+          <p>His approach: under-promise, over-deliver. He pads every timeline by a day or two because surprises happen behind walls. After demo, he walks you through anything unexpected (old plumbing, moisture damage, framing issues) before work resumes. No hidden change orders. No "we found something" phone calls that double your bill.</p>
+        </div>
+      </div>
+      <div class="founder reveal">
+        <div class="founder-media">
+          <div class="photo-tk">[PHOTO TK]</div>
+        </div>
+        <div class="founder-body">
+          <h3>Tyler Kennedy</h3>
+          <p class="role">Operations &amp; Digital Experience</p>
+          <p>Tyler is a UX design lead by trade. He built Kennedy Construction's digital systems: the website, the quote intake process, and the automation that keeps your project moving between steps. He designed the customer experience to feel like what remodeling should be, but rarely is.</p>
+          <p>Tyler doesn't swing hammers. He makes sure the process from your first click to your final walkthrough is clear, organized, and honest.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OUR PROCESS -->
+  <section class="process">
+    <div class="wrap">
+      <span class="eyebrow">Our Process</span>
+      <h2 class="display display-md reveal">How a Kennedy Construction project works.</h2>
+      <div class="process-track">
+        <ol class="process-steps">
+          <li class="process-step reveal">
+            <span class="process-node" aria-hidden="true">
+              <i class="ph ph-clipboard-text"></i>
+            </span>
+            <div class="process-step-body">
+              <span class="process-label">Day 1</span>
+              <h3>Quote request</h3>
+              <p>You fill out our intake form with your scope, finish preferences, photos, and contact info. Takes about 5 minutes.</p>
+            </div>
+          </li>
+          <li class="process-step reveal">
+            <span class="process-node" aria-hidden="true">
+              <i class="ph ph-clock"></i>
+            </span>
+            <div class="process-step-body">
+              <span class="process-label">Within 24 hours</span>
+              <h3>Preliminary estimate</h3>
+              <p>We review your submission and send a PDF with your scope summary and expected investment range. This gives you a number to work with before any meetings.</p>
+            </div>
+          </li>
+          <li class="process-step reveal">
+            <span class="process-node" aria-hidden="true">
+              <i class="ph ph-video-camera"></i>
+            </span>
+            <div class="process-step-body">
+              <span class="process-label">Step 3</span>
+              <h3>Zoom walkthrough</h3>
+              <p>If the estimate fits your budget, we schedule a Zoom call. We walk through your project, answer questions, and talk through material options in your Finish Pack tier. This replaces the typical first site visit.</p>
+            </div>
+          </li>
+          <li class="process-step reveal">
+            <span class="process-node" aria-hidden="true">
+              <i class="ph ph-ruler"></i>
+            </span>
+            <div class="process-step-body">
+              <span class="process-label">Step 4</span>
+              <h3>Site visit + design consultation</h3>
+              <p>We visit your home, take measurements, and run a full design consultation. Valve locations, niche placement, tile patterns, fixture finishes, electrical layout. We cover every detail so nothing surfaces as a surprise during construction.</p>
+            </div>
+          </li>
+          <li class="process-step reveal">
+            <span class="process-node" aria-hidden="true">
+              <i class="ph ph-file-text"></i>
+            </span>
+            <div class="process-step-body">
+              <span class="process-label">Step 5</span>
+              <h3>Final proposal</h3>
+              <p>You receive a line-item proposal with confirmed scope, material selections, trade costs, and a day-by-day construction schedule. Once signed, we order materials and schedule the trades.</p>
+            </div>
+          </li>
+          <li class="process-step reveal">
+            <span class="process-node" aria-hidden="true">
+              <i class="ph ph-hammer"></i>
+            </span>
+            <div class="process-step-body">
+              <span class="process-label">Step 6</span>
+              <h3>Construction</h3>
+              <p>Demo to final walkthrough. We're on-site managing every phase: framing, plumbing, electrical, HVAC, waterproofing, tile, finish carpentry, paint. After demo, we walk you through the exposed space to confirm nothing unexpected affects the plan.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+      <div class="process-cta reveal">
+        <a href="quote.html" class="btn btn--paper">Get your quote <span class="arrow">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section wrap faq">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Common Questions</span>
+        <h2 class="display display-md reveal">What Chicago homeowners ask us most.</h2>
+        <p class="faq-intro reveal">Short answers to the questions we hear most. If you want specifics for your bathroom, the quote form takes five minutes.</p>
+      </div>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item reveal">
+        <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a1" id="faq-q1">
+          <span>How much does a bathroom remodel cost in Chicago?</span>
+          <span class="faq-icon" aria-hidden="true"></span>
+        </button>
+        <div class="faq-a" id="faq-a1" role="region" aria-labelledby="faq-q1">
+          <div class="faq-a-inner">
+            <p>It depends on the size of your bathroom and the scope of work. A powder room runs $6,000 to $8,000 in labor. A standard bathroom runs $14,000 to $21,000 in labor, depending on whether it has a tub, a shower, or both. Larger or more complex builds go higher. Fill out our quote form and our team sends you a preliminary estimate within 24 hours. Real numbers, not a sales pitch.</p>
+          </div>
+        </div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a2" id="faq-q2">
+          <span>How long does a bathroom remodel take?</span>
+          <span class="faq-icon" aria-hidden="true"></span>
+        </button>
+        <div class="faq-a" id="faq-a2" role="region" aria-labelledby="faq-q2">
+          <div class="faq-a-inner">
+            <p>Most projects run 1 to 5 weeks once construction starts. A powder room takes about a week. A full bathroom with tile and a tub/shower combo takes about three. Our team builds a day-by-day schedule for every project and pads the timeline by a day or two so you're never caught off guard.</p>
+          </div>
+        </div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a3" id="faq-q3">
+          <span>Do I need a permit for a bathroom remodel in Chicago?</span>
+          <span class="faq-icon" aria-hidden="true"></span>
+        </button>
+        <div class="faq-a" id="faq-a3" role="region" aria-labelledby="faq-q3">
+          <div class="faq-a-inner">
+            <p>It depends on scope and location. Suburban municipalities require permits for most remodeling work. In the city, it's a judgment call based on whether you're making structural, plumbing, or electrical changes. Our quote form captures your location and scope so we can flag permit requirements before you commit to anything.</p>
+          </div>
+        </div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a4" id="faq-q4">
+          <span>What is a Finish Pack?</span>
+          <span class="faq-icon" aria-hidden="true"></span>
+        </button>
+        <div class="faq-a" id="faq-a4" role="region" aria-labelledby="faq-q4">
+          <div class="faq-a-inner">
+            <p>A Finish Pack is how we help you anchor your remodel to a budget before picking a single tile. We offer three tiers (Essential, Mid-Range, and Premium), each representing a range of materials and finishes at a different price point. Pick a tier in the quote form, and we walk you through specific options during your design consultation. You're not locked in. If something from a higher tier catches your eye, we show you the cost difference on the spot.</p>
+          </div>
+        </div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a5" id="faq-q5">
+          <span>Who manages my project during construction?</span>
+          <span class="faq-icon" aria-hidden="true"></span>
+        </button>
+        <div class="faq-a" id="faq-a5" role="region" aria-labelledby="faq-q5">
+          <div class="faq-a-inner">
+            <p>Your project is run by one licensed general contractor with over 10 years of experience. We handle the consultation, design walkthrough, subcontractor coordination, and day-of oversight, so your project manager and your general contractor are the same person. After demo, we walk you through anything unexpected behind the walls before work continues.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="wrap footer-cta">
+      <span class="eyebrow">Start Here</span>
+      <h2 class="display display-lg reveal" style="margin-top:1.25rem">Get your bathroom estimate in 24 hours.</h2>
+      <div class="footer-cta-row">
+        <p>Five minutes of questions. A real range with labor and materials broken out. Reviewed personally by our licensed GC.</p>
+        <a href="quote.html" class="btn btn--paper">Get your quote <span class="arrow">→</span></a>
+      </div>
+    </div>
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <span class="wordmark"><img src="assets/kc-logo-on-dark.svg" alt="Kennedy Construction" /></span>
+        <p>Bathroom remodeling made simple</p>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="finish-packs.html">Finish Packs</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Start</h4>
+        <ul>
+          <li><a href="quote.html">Get your quote</a></li>
+          <li><a href="finish-packs.html">Compare Finish Packs</a></li>
+          <li><a href="contact.html">Ask a question</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Guides</h4>
+        <ul>
+          <li><a href="bathroom-remodel-cost-chicago.html">Bathroom remodel cost</a></li>
+          <li><a href="master-bathroom-remodel-chicago.html">Master bathroom remodel</a></li>
+          <li><a href="tub-to-shower-conversion-chicago.html">Tub-to-shower conversion</a></li>
+          <li><a href="areas-we-serve.html">Areas we serve</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:support@kennedyconstructionco.com">support@kennedyconstructionco.com</a></li>
+          <li>Chicago, Illinois</li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <span>© 2026 Kennedy Construction. All rights reserved.</span>
+      <span class="footer-legal"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></span>
+      <span>Licensed General Contractor, State of Illinois</span>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

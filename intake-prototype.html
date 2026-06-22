@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KC Intake - Low-fidelity prototype (for review)</title>
+<style>
+  :root{
+    --bg:#f3f2ef; --card:#ffffff; --ink:#2f2c29; --muted:#76706a;
+    --line:#d7d2cb; --line-strong:#bcb6ad; --sel:#4c6470; --sel-tint:#eef1f2;
+    --flag:#8a6540; --flag-tint:#f6ecdf; --note:#5b6b75;
+    --good:#4f6b4a; --price-bg:#2f2c29;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+  /* top bar */
+  .topbar{background:var(--ink);color:#f3f2ef;padding:10px 0}
+  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .brandmark{display:flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+  .brandmark b{font-size:20px;font-weight:700}
+  .lofi-tag{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#cdc8c1;border:1px solid #54504b;padding:3px 9px;border-radius:20px}
+  .flagtoggle{font-size:12px;color:#e9e4dd;display:flex;align-items:center;gap:7px;cursor:pointer;user-select:none}
+  .flagtoggle input{accent-color:#c79a5e}
+
+  /* review banner */
+  .reviewbar{background:#fffaf2;border-bottom:1px solid #ecd9bf}
+  .reviewbar .wrap{padding:12px 20px;font-size:13px;color:#6b563a;display:flex;gap:10px;align-items:flex-start}
+  .reviewbar .pin{font-size:14px;line-height:1.3}
+  .reviewbar a{color:#8a6540;cursor:pointer;text-decoration:underline}
+
+  /* progress */
+  .progress{padding:18px 0 6px}
+  .steps{display:flex;gap:6px;flex-wrap:wrap}
+  .pill{font-size:11px;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:20px;padding:4px 11px;white-space:nowrap;cursor:pointer}
+  .pill.active{color:#fff;background:var(--sel);border-color:var(--sel)}
+  .pill.done{color:var(--sel);border-color:var(--line-strong)}
+
+  /* layout */
+  .stage{display:grid;grid-template-columns:1fr 320px;gap:24px;padding:18px 0 60px;align-items:start}
+  @media(max-width:820px){.stage{grid-template-columns:1fr}}
+  .screen{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:30px 28px;min-height:420px}
+  .eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--note);margin-bottom:10px}
+  .screen h1{font-size:25px;line-height:1.25;font-weight:650;margin-bottom:8px}
+  .screen .lede{color:var(--muted);font-size:15px;max-width:54ch;margin-bottom:22px}
+
+  /* cards / options */
+  .opts{display:grid;gap:10px}
+  .opts.two{grid-template-columns:1fr 1fr}
+  @media(max-width:560px){.opts.two{grid-template-columns:1fr}}
+  .opt{border:1px solid var(--line);border-radius:11px;padding:14px 16px;cursor:pointer;display:flex;justify-content:space-between;gap:12px;align-items:center;background:#fff;transition:.12s}
+  .opt:hover{border-color:var(--line-strong)}
+  .opt.sel{border-color:var(--sel);background:var(--sel-tint);box-shadow:inset 0 0 0 1px var(--sel)}
+  .opt .t{font-weight:600;font-size:15px}
+  .opt .d{font-size:12.5px;color:var(--muted);margin-top:2px}
+  .opt .price{font-size:13px;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .opt .price.consult{color:var(--note);font-style:italic}
+  .tier{display:inline-block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--note);border-radius:4px;padding:2px 7px;margin-bottom:6px}
+
+  /* toggles */
+  .tog{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:11px;padding:13px 15px;cursor:pointer;background:#fff}
+  .tog.sel{border-color:var(--sel);background:var(--sel-tint)}
+  .tog .box{width:18px;height:18px;border:1.5px solid var(--line-strong);border-radius:5px;flex:none;display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff}
+  .tog.sel .box{background:var(--sel);border-color:var(--sel)}
+  .tog .meta{flex:1}
+  .tog .meta .t{font-weight:600;font-size:14.5px}
+  .tog .meta .d{font-size:12px;color:var(--muted)}
+  .tog .delta{font-size:13px;color:var(--ink);font-variant-numeric:tabular-nums}
+  .tog .delta.consult{color:var(--note);font-style:italic;font-size:12px}
+
+  /* form placeholders (wireframe) */
+  .field{margin-bottom:14px}
+  .field label{display:block;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+  .ph{border:1.5px dashed var(--line-strong);border-radius:8px;padding:11px 13px;color:#a59f97;font-size:14px;background:#fbfaf8}
+  .ph.area{min-height:84px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:560px){.row2{grid-template-columns:1fr}}
+  .radioline{display:flex;gap:8px;flex-wrap:wrap}
+  .radioline .r{font-size:13px;border:1px solid var(--line);border-radius:20px;padding:5px 12px;color:var(--muted);background:#fff}
+
+  /* dropzone */
+  .dropzone{border:2px dashed var(--line-strong);border-radius:12px;padding:34px;text-align:center;color:#a59f97;background:#fbfaf8}
+  .dropzone b{display:block;color:var(--muted);margin-bottom:4px}
+
+  /* whats-included display block */
+  .included{background:#f7f5f1;border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:13px;color:var(--muted)}
+  .included b{color:var(--ink);font-size:12px;letter-spacing:.04em;text-transform:uppercase;display:block;margin-bottom:6px}
+
+  /* nav */
+  .nav{display:flex;justify-content:space-between;margin-top:26px;gap:12px}
+  .btn{border:none;border-radius:9px;padding:12px 22px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit}
+  .btn.primary{background:var(--sel);color:#fff}
+  .btn.primary:disabled{opacity:.4;cursor:not-allowed}
+  .btn.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}
+  .btn.link{background:none;border:none;color:var(--muted);text-decoration:underline;font-weight:500;padding:12px 4px}
+
+  /* price panel */
+  .panel{position:sticky;top:16px;background:var(--price-bg);color:#f0ece6;border-radius:14px;padding:22px 20px}
+  .panel h3{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#b3aca3;margin-bottom:14px}
+  .pline{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #45403b;font-size:13.5px}
+  .pline .lbl{color:#d6d0c8}
+  .pline .val{font-variant-numeric:tabular-nums;text-align:right}
+  .pline .val.consult{color:#b9b1a6;font-style:italic;font-size:12px}
+  .pline.muted .lbl,.pline.muted .val{color:#8d867d}
+  .allin{margin-top:14px;padding-top:6px}
+  .allin .lbl{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#b3aca3}
+  .allin .num{font-size:27px;font-weight:600;margin-top:3px;font-variant-numeric:tabular-nums}
+  .panel .empty{color:#9a938a;font-size:13px;font-style:italic}
+  .panel .covers{margin-top:14px;font-size:11.5px;color:#9a938a;line-height:1.45}
+  .panel .consultnote{margin-top:12px;font-size:11.5px;color:#c79a5e;line-height:1.45}
+
+  /* flags */
+  .flag{background:var(--flag-tint);border:1px solid #e6cfa9;border-left:4px solid var(--flag);border-radius:8px;padding:11px 14px;margin:14px 0;font-size:13px;color:#6b563a}
+  .flag b{color:var(--flag)}
+  body.hideflags .flag{display:none}
+  body.hideflags .reviewbar{display:none}
+
+  .disclaimer{font-size:12px;color:var(--muted);margin-top:16px;font-style:italic}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="wrap">
+  <div class="brandmark"><b>K</b><span>Kennedy Construction</span></div>
+  <span class="lofi-tag">Low-fidelity prototype</span>
+  <label class="flagtoggle"><input type="checkbox" id="flagchk" checked> Show review flags for Justin</label>
+</div></div>
+
+<div class="reviewbar"><div class="wrap">
+  <span class="pin">&#9873;</span>
+  <span>This is a structure-and-content review build, not the final design. Numbers come straight from master-profile &sect;9. The amber flags mark the open questions for Justin to confirm. <a id="jumpflags">See all open questions &rarr;</a></span>
+</div></div>
+
+<div class="wrap progress"><div class="steps" id="steps"></div></div>
+
+<div class="wrap"><div class="stage">
+  <div class="screen" id="screen"></div>
+  <aside class="panel" id="panel"></aside>
+</div></div>
+
+<script>
+/* ----------------------------------------------------------------
+   PRICING - mirrors master-profile §9 / Justin 2026-06-15 (NOT the
+   stale repo config.ts). 18% project fee on labor + materials.
+----------------------------------------------------------------- */
+const PRICING = {
+  feeRate: 0.18,
+  labor: {
+    powderRoom:            [6000, 8000],
+    standardTub:           [14000,16000],
+    standardShower:        [16500,18500],
+    tubShowerCombo:        [19000,21000],
+    tubToShowerConversion: [17500,19500],
+    custom:                null            // no online figure
+  },
+  materials: { essential:[3500,5000], midRange:[3500,7000], premium:[3500,10000] },
+  heatedFloors: 2500,                      // flat all-in, fee not stacked
+  flagOnly: ['movingPlumbing','structuralChanges','doubleVanity']
+};
+
+const BATHS = [
+  {id:'powderRoom',           t:'Powder room',            d:'Half bath, no tub or shower'},
+  {id:'standardTub',          t:'Standard (tub)',         d:'Tub, no separate shower'},
+  {id:'standardShower',       t:'Standard shower',        d:'Shower, no tub'},
+  {id:'tubShowerCombo',       t:'Tub and shower',         d:'A separate tub and a separate shower'},
+  {id:'tubToShowerConversion',t:'Tub-to-shower conversion',d:'Replace a tub with a shower'},
+  {id:'custom',               t:'Custom',                 d:'Steam shower, zero-barrier, oversized, or other custom work'}
+];
+const PACKS = [
+  {id:'essential',t:'Essential', tier:'Essential', d:'Practical, durable finishes for a clean refresh.', brands:'Moen / Delta (Kohler valve available as an upcharge)'},
+  {id:'midRange', t:'Mid-Range', tier:'Mid-Range', d:'Balanced materials and design upgrades.',         brands:'Moen / Delta (Kohler valve available as an upcharge)'},
+  {id:'premium',  t:'Premium',   tier:'Premium',   d:'High-end finishes and refined materials.',          brands:'Moen / Delta / Kohler, mixed-metal finishes'},
+  {id:'notSure',  t:'Not sure yet',tier:'Help me choose',d:'We will show Mid-Range pricing as a placeholder while we talk it through.', brands:''}
+];
+const SCOPE = [
+  {id:'heatedFloors',     t:'Heated floors',         d:'Under 150 sq ft, includes a smart thermostat',     priced:true},
+  {id:'movingPlumbing',   t:'Moving plumbing or fixtures', d:'Relocating the toilet, vanity, or water lines', priced:false},
+  {id:'structuralChanges',t:'Structural changes',    d:'Moving walls or windows',                          priced:false},
+  {id:'doubleVanity',     t:'Double vanity',         d:'Two sinks instead of one',                         priced:false}
+];
+
+const STEPS = ['Start','Bathroom','Finish Pack','Scope','Estimate','About you','Photos','Done'];
+
+const state = { step:0, bathroomType:null, finishPack:null, scope:new Set() };
+
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const usd = n => '$'+Math.round(n).toLocaleString('en-US');
+const range = (a,b) => a===b ? usd(a) : usd(a)+'-'+usd(b);
+
+function calc(){
+  const lab = state.bathroomType ? PRICING.labor[state.bathroomType] : null;
+  const isCustom = state.bathroomType==='custom';
+  const tier = state.finishPack==='notSure' ? 'midRange' : state.finishPack;
+  const mat = tier ? PRICING.materials[tier] : null;
+  const heated = state.scope.has('heatedFloors') ? PRICING.heatedFloors : 0;
+  const flagged = [...state.scope].filter(s=>PRICING.flagOnly.includes(s));
+  if(isCustom) return {isCustom:true, flagged, heated:0};
+  if(!lab) return {empty:true, flagged, heated};
+  const m0 = mat?mat[0]:0, m1 = mat?mat[1]:0;
+  const f0 = Math.round((lab[0]+m0)*PRICING.feeRate);
+  const f1 = Math.round((lab[1]+m1)*PRICING.feeRate);
+  return {
+    labor:lab, materials:mat, fee:[f0,f1], heated, flagged, hasMat:!!mat,
+    allIn:[lab[0]+m0+f0+heated, lab[1]+m1+f1+heated]
+  };
+}
+
+/* ---------- price panel ---------- */
+function renderPanel(){
+  const c = calc();
+  let h = '<h3>Your estimate</h3>';
+  if(c.empty){
+    h += '<p class="empty">Pick a bathroom type and a Finish Pack and your range builds here as you go.</p>';
+  } else if(c.isCustom){
+    h += '<p class="empty">Custom work is priced in person.</p><p class="consultnote">We&rsquo;ll confirm your range at the consult once we&rsquo;ve seen the space.</p>';
+  } else {
+    h += pline('Labor', range(c.labor[0],c.labor[1]));
+    h += pline('Materials at cost', c.hasMat?range(c.materials[0],c.materials[1]):'-', !c.hasMat);
+    h += pline('18% project fee', range(c.fee[0],c.fee[1]));
+    if(c.heated) h += pline('Heated floors', '+'+usd(PRICING.heatedFloors));
+    h += '<div class="pline allin" style="border:none"><div class="lbl">Estimated all-in</div></div>';
+    h += '<div class="allin"><div class="num">'+range(c.allIn[0],c.allIn[1])+'</div></div>';
+    h += '<p class="covers">The 18% fee covers design, insurance and licensing, all material pickup and delivery, and full oversight of the trades.</p>';
+  }
+  if(c.flagged && c.flagged.length){
+    const names = c.flagged.map(id=>SCOPE.find(s=>s.id===id).t.toLowerCase()).join(', ');
+    h += '<p class="consultnote">Priced at your consult: '+names+'.</p>';
+  }
+  $('#panel').innerHTML = h;
+}
+function pline(lbl,val,muted){
+  return '<div class="pline'+(muted?' muted':'')+'"><span class="lbl">'+lbl+'</span><span class="val">'+val+'</span></div>';
+}
+
+/* ---------- progress ---------- */
+function renderSteps(){
+  $('#steps').innerHTML = STEPS.map((s,i)=>{
+    const cls = i===state.step?'active':(i<state.step?'done':'');
+    return '<span class="pill '+cls+'" data-i="'+i+'">'+(i+1)+'. '+s+'</span>';
+  }).join('');
+  document.querySelectorAll('.pill').forEach(p=>p.onclick=()=>{state.step=+p.dataset.i;render();});
+}
+
+/* ---------- screens ---------- */
+function flag(html){ return '<div class="flag"><b>&#9873; Justin:</b> '+html+'</div>'; }
+
+function screenHTML(){
+  switch(state.step){
+    case 0: return primer();
+    case 1: return bathStep();
+    case 2: return packStep();
+    case 3: return scopeStep();
+    case 4: return estimateStep();
+    case 5: return aboutStep();
+    case 6: return photoStep();
+    case 7: return doneStep();
+  }
+}
+
+function primer(){
+  return `<div class="eyebrow">Project intake</div>
+    <h1>Let&rsquo;s build your estimate.</h1>
+    <p class="lede">A few questions about your bathroom, your finishes, and a few photos. It takes about three minutes, and you&rsquo;ll watch your price range build as you go. A licensed general contractor on our team reviews every project personally and sends a reviewed quote within one business day.</p>
+    <div class="included"><b>What every remodel includes</b>Full gut of walls, floors, and ceilings, debris removal, new LED can lights, new plumbing valves, drywall, tub or shower, waterproofing, tile, vanity, toilet, and paint.</div>
+    ${flag('We treat every KC job as a full gut (per &sect;9). Confirm you never do non-gut &ldquo;refresh&rdquo; jobs, so we can drop the old Tally &ldquo;full gut vs. refresh&rdquo; question for good.')}
+    <p class="disclaimer">This estimate is a starting point, not a binding quote. Final pricing is confirmed after an in-person visit.</p>
+    <div class="nav"><span></span><button class="btn primary" onclick="next()">Let&rsquo;s start</button></div>`;
+}
+
+function bathStep(){
+  const opts = BATHS.map(b=>{
+    const sel = state.bathroomType===b.id?' sel':'';
+    const lab = PRICING.labor[b.id];
+    const price = lab ? '<span class="price">'+range(lab[0],lab[1])+'</span>'
+                      : '<span class="price consult">priced at your consult</span>';
+    return `<div class="opt${sel}" onclick="pickBath('${b.id}')">
+      <div><div class="t">${b.t}</div><div class="d">${b.d}</div></div>${price}</div>`;
+  }).join('');
+  return `<div class="eyebrow">Step 2 of 8 &middot; Bathroom type</div>
+    <h1>What kind of bathroom are we remodeling?</h1>
+    <p class="lede">Pick the closest match. This sets the labor range; you&rsquo;ll choose finishes next.</p>
+    <div class="opts">${opts}</div>
+    ${flag('A tub <em>and</em> a shower is now the &ldquo;Tub and shower&rdquo; type, so the old &ldquo;separate shower&rdquo; add-on is gone. Confirm that&rsquo;s right. Also confirm the timelines for <em>Standard shower</em> and <em>Tub-to-shower conversion</em> (&sect;9 still marks both &ldquo;confirm&rdquo;).')}
+    <div class="nav"><button class="btn ghost" onclick="back()">Back</button>
+      <button class="btn primary" onclick="next()" ${state.bathroomType?'':'disabled'}>Continue</button></div>`;
+}
+
+function packStep(){
+  const opts = PACKS.map(p=>{
+    const sel = state.finishPack===p.id?' sel':'';
+    const mat = PRICING.materials[p.id];
+    const price = mat ? '<span class="price">'+range(mat[0],mat[1])+'<br><span class="d" style="font-weight:400">materials at cost</span></span>' : '';
+    const brands = p.brands ? '<div class="d" style="margin-top:5px">Fixtures: '+p.brands+'</div>' : '';
+    return `<div class="opt${sel}" style="align-items:flex-start" onclick="pickPack('${p.id}')">
+      <div><span class="tier">${p.tier}</span><div class="t">${p.t}</div><div class="d">${p.d}</div>${brands}</div>${price}</div>`;
+  }).join('');
+  return `<div class="eyebrow">Step 3 of 8 &middot; Finish Pack</div>
+    <h1>Which finish level fits your project?</h1>
+    <p class="lede">A budget and style anchor, not a locked materials list. Quality stays high across every tier; the difference is spend and how many fixtures are included. Final selections happen with us in person.</p>
+    <div class="opts">${opts}</div>
+    <div class="nav"><button class="btn ghost" onclick="back()">Back</button>
+      <button class="btn primary" onclick="next()" ${state.finishPack?'':'disabled'}>Continue</button></div>`;
+}
+
+function scopeStep(){
+  if(state.bathroomType==='custom'){
+    return `<div class="eyebrow">Step 4 of 8 &middot; Scope</div>
+      <h1>We&rsquo;ll scope the extras in person.</h1>
+      <p class="lede">Because you picked a custom build, we price the whole project at the consult. You can still flag anything notable below.</p>
+      ${scopeList()}
+      <div class="nav"><button class="btn ghost" onclick="back()">Back</button>
+        <button class="btn primary" onclick="next()">Continue</button></div>`;
+  }
+  return `<div class="eyebrow">Step 4 of 8 &middot; Scope</div>
+    <h1>Anything beyond the standard remodel?</h1>
+    <p class="lede">Heated floors has a set price. The rest we price at your consult once we&rsquo;ve seen the space; selecting them just tells us what to look at.</p>
+    ${scopeList()}
+    <div class="nav"><button class="btn ghost" onclick="back()">Back</button>
+      <button class="btn primary" onclick="next()">Continue</button></div>`;
+}
+function scopeList(){
+  return '<div class="opts">'+SCOPE.map(s=>{
+    const sel = state.scope.has(s.id)?' sel':'';
+    const delta = s.priced ? '<span class="delta">+'+usd(PRICING.heatedFloors)+'</span>'
+                           : '<span class="delta consult">priced at consult</span>';
+    return `<div class="tog${sel}" onclick="toggleScope('${s.id}')">
+      <div class="box">${state.scope.has(s.id)?'&#10003;':''}</div>
+      <div class="meta"><div class="t">${s.t}</div><div class="d">${s.d}</div></div>${delta}</div>`;
+  }).join('')+'</div>';
+}
+
+function estimateStep(){
+  const c = calc();
+  let body;
+  if(c.isCustom){
+    body = `<div class="included"><b>Custom build</b>We price custom work in person so the number is real. Lock your details below and we&rsquo;ll bring a range to the consult.</div>`;
+  } else {
+    body = `<div class="opts">
+      ${estLine('Labor', range(c.labor[0],c.labor[1]))}
+      ${estLine('Materials at cost', c.hasMat?range(c.materials[0],c.materials[1]):'-')}
+      ${estLine('18% project fee', range(c.fee[0],c.fee[1]))}
+      ${c.heated?estLine('Heated floors','+'+usd(PRICING.heatedFloors)):''}
+      ${estLine('<b>Estimated all-in</b>', '<b>'+range(c.allIn[0],c.allIn[1])+'</b>')}
+    </div>`;
+  }
+  const flaggedNote = (c.flagged&&c.flagged.length)
+    ? '<p class="disclaimer">Priced at your consult: '+c.flagged.map(id=>SCOPE.find(s=>s.id===id).t.toLowerCase()).join(', ')+'.</p>' : '';
+  return `<div class="eyebrow">Step 5 of 8 &middot; Your estimate</div>
+    <h1>Here&rsquo;s your range.</h1>
+    <p class="lede">A real starting point built from your choices. We&rsquo;ll review your photos and confirm everything within one business day.</p>
+    ${body}${flaggedNote}
+    <div class="included" style="margin-top:16px"><b>What the 18% project fee covers</b>Company overhead (insurance, licenses, benefits), full project design, all material pickup and delivery, and complete oversight and scheduling of the trades.</div>
+    <div class="nav"><button class="btn ghost" onclick="back()">Back</button>
+      <button class="btn primary" onclick="next()">Lock estimate &amp; continue</button></div>`;
+}
+function estLine(l,v){ return '<div class="opt" style="cursor:default"><div class="t" style="font-weight:500">'+l+'</div><div class="price">'+v+'</div></div>'; }
+
+function aboutStep(){
+  return `<div class="eyebrow">Step 6 of 8 &middot; About you &amp; your project</div>
+    <h1>Where should we send your reviewed quote?</h1>
+    <p class="lede">We capture your lead the moment you submit this, even if you don&rsquo;t finish the photos.</p>
+    <div class="row2">
+      <div class="field"><label>Full name</label><div class="ph">Jane Homeowner</div></div>
+      <div class="field"><label>Email</label><div class="ph">jane@email.com</div></div>
+    </div>
+    <div class="row2">
+      <div class="field"><label>Phone</label><div class="ph">(312) 555-0148</div></div>
+      <div class="field"><label>Preferred contact</label><div class="radioline"><span class="r">Email</span><span class="r">Phone</span><span class="r">Text</span></div></div>
+    </div>
+    <div class="field"><label>Project address</label><div class="ph">1234 W Example Ave, Chicago, IL</div></div>
+    <div class="field"><label>Is this in the city or a suburb?</label><div class="radioline"><span class="r">Chicago (city)</span><span class="r">Suburb</span></div>
+      ${flag('Address + this toggle drive your internal permit flag (suburb = always pull; Chicago + structural = pull). Do you want a third &ldquo;not sure&rdquo; state on structural so borderline Chicago jobs route to you for review?')}
+    </div>
+    <div class="field"><label>Ideal start date</label><div class="radioline"><span class="r">As soon as possible</span><span class="r">1-3 months</span><span class="r">3-6 months</span><span class="r">Just exploring</span></div></div>
+    <div class="field"><label>What budget did you have in mind?</label><div class="radioline"><span class="r">Under $10k</span><span class="r">$10-15k</span><span class="r">$15-25k</span><span class="r">$25-40k</span><span class="r">$40k+</span><span class="r">Not sure</span></div>
+      ${flag('Kept per Tyler. How do you want to handle a budget that&rsquo;s below our model? Tyler&rsquo;s view: still a lead worth working, not an auto-disqualify. Tell us the handling so we can wire it to the lead status.')}
+    </div>
+    <div class="field"><label>Tell us about your project (optional)</label><div class="ph area">Anything the questions didn&rsquo;t cover, known damage, layout ideas, timing pressure&hellip;</div></div>
+    <div class="field"><label>How did you hear about us?</label><div class="ph">Google &middot; Referral &middot; Social &middot; Other</div></div>
+    <div class="nav"><button class="btn ghost" onclick="back()">Back</button>
+      <button class="btn primary" onclick="next()">Submit &amp; add photos</button></div>`;
+}
+
+function photoStep(){
+  return `<div class="eyebrow">Step 7 of 8 &middot; Photos</div>
+    <h1>Add a few photos of your bathroom.</h1>
+    <p class="lede">Photos let us read tile area and ceiling height from the space, so the reviewed quote is tighter. Upload at least three.</p>
+    <div class="dropzone"><b>Drag photos here or tap to upload</b>At least 3 &middot; full room, shower or tub, vanity</div>
+    <div class="field" style="margin-top:16px"><label>Approximate measurements (optional)</label><div class="ph">Length &times; width, e.g. 5 ft &times; 8 ft</div></div>
+    <div class="nav"><button class="btn link" onclick="next()">Skip for now</button>
+      <button class="btn primary" onclick="next()">Finish</button></div>`;
+}
+
+function doneStep(){
+  const c = calc();
+  const num = c.isCustom ? 'priced at your consult' : (c.empty?'-':range(c.allIn[0],c.allIn[1]));
+  return `<div class="eyebrow">Step 8 of 8 &middot; All set</div>
+    <h1>You&rsquo;re all set.</h1>
+    <p class="lede">Thanks. Your details are in. We&rsquo;ll review your photos and send a reviewed quote within one business day, then set up a walkthrough if it looks right.</p>
+    <div class="included"><b>Your locked estimate</b><span style="font-size:20px;color:var(--ink);font-weight:600">${num}</span></div>
+    <p class="lede" style="margin-top:18px">Already know you want to talk? <a style="color:var(--note)">Grab a time &rarr;</a></p>
+    <p class="disclaimer">Check your inbox for a confirmation email from Kennedy Construction.</p>
+    <div class="nav"><button class="btn ghost" onclick="state.step=0;render()">Restart prototype</button><span></span></div>`;
+}
+
+/* ---------- actions ---------- */
+function pickBath(id){ state.bathroomType=id; if(id==='custom') state.finishPack=state.finishPack; render(); }
+function pickPack(id){ state.finishPack=id; render(); }
+function toggleScope(id){ state.scope.has(id)?state.scope.delete(id):state.scope.add(id); render(); }
+function next(){ if(state.step<STEPS.length-1) state.step++; render(); window.scrollTo({top:0,behavior:'smooth'}); }
+function back(){ if(state.step>0) state.step--; render(); window.scrollTo({top:0,behavior:'smooth'}); }
+
+function render(){ renderSteps(); $('#screen').innerHTML = screenHTML(); renderPanel(); }
+
+$('#flagchk').onchange = e => document.body.classList.toggle('hideflags', !e.target.checked);
+$('#jumpflags').onclick = () => { state.step=5; render(); window.scrollTo({top:0,behavior:'smooth'}); };
+
+render();
+</script>
+</body>
+</html>
