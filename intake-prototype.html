@@ -21,14 +21,6 @@
   .brandmark{display:flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
   .brandmark b{font-size:20px;font-weight:700}
   .lofi-tag{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#cdc8c1;border:1px solid #54504b;padding:3px 9px;border-radius:20px}
-  .flagtoggle{font-size:12px;color:#e9e4dd;display:flex;align-items:center;gap:7px;cursor:pointer;user-select:none}
-  .flagtoggle input{accent-color:#c79a5e}
-
-  /* review banner */
-  .reviewbar{background:#f2f6f4;border-bottom:1px solid #cfe0d6}
-  .reviewbar .wrap{padding:12px 20px;font-size:13px;color:#3f5b4c;display:flex;gap:10px;align-items:flex-start}
-  .reviewbar .pin{font-size:14px;line-height:1.3}
-
   /* progress */
   .progress{padding:18px 0 6px}
   .steps{display:flex;gap:6px;flex-wrap:wrap}
@@ -115,11 +107,6 @@
   .panel .covers{margin-top:14px;font-size:11.5px;color:#9a938a;line-height:1.45}
   .panel .consultnote{margin-top:12px;font-size:11.5px;color:#c79a5e;line-height:1.45}
 
-  /* internal logic notes */
-  .flag{background:var(--flag-tint);border:1px solid #e6cfa9;border-left:4px solid var(--flag);border-radius:8px;padding:11px 14px;margin:14px 0;font-size:13px;color:#6b563a}
-  .flag b{color:var(--flag)}
-  body.hideflags .flag{display:none}
-
   .disclaimer{font-size:12px;color:var(--muted);margin-top:16px;font-style:italic}
 </style>
 </head>
@@ -128,12 +115,6 @@
 <div class="topbar"><div class="wrap">
   <div class="brandmark"><b>K</b><span>Kennedy Construction</span></div>
   <span class="lofi-tag">Low-fidelity prototype</span>
-  <label class="flagtoggle"><input type="checkbox" id="flagchk" checked> Show internal logic notes</label>
-</div></div>
-
-<div class="reviewbar"><div class="wrap">
-  <span class="pin">&#10003;</span>
-  <span>Structure locked. Reflects Justin&rsquo;s 2026-06-30 sign-off. Full gut is assumed for everyone (a quiet opt-out flags the rare partial job without wiping the estimate); tub-and-shower taxonomy; structural &ldquo;not sure&rdquo; state; below-$15k budget shows a design-meeting message. Numbers from master-profile &sect;9. Reference spec for the production build, not the final visual design.</span>
 </div></div>
 
 <div class="wrap progress"><div class="steps" id="steps"></div></div>
@@ -256,8 +237,6 @@ function renderSteps(){
 }
 
 /* ---------- screens ---------- */
-function note(html){ return '<div class="flag"><b>&#9873; Internal:</b> '+html+'</div>'; }
-
 function screenHTML(){
   switch(state.step){
     case 0: return primer();
@@ -298,7 +277,6 @@ function bathStep(){
       <div class="box">${state.notFullGut?'&#10003;':''}</div>
       <div class="meta"><div class="t">This isn&rsquo;t a full gut remodel</div><div class="d">Only check this if you already know you want something less than a full gut. Your range still shows as a starting point; we tailor a custom estimate at the consult.</div></div>
     </div>
-    ${state.notFullGut ? note('Flags the lead for a custom estimate. Figures are NOT suppressed: the homeowner keeps the full-gut range as a starting point and Justin tailors it at the visit. There is no "not sure" option on purpose, so unsure homeowners simply get the standard full-gut price (the default).') : ''}
     <div class="nav"><button class="btn ghost" onclick="back()">Back</button>
       <button class="btn primary" onclick="next()" ${state.bathroomType?'':'disabled'}>Continue</button></div>`;
 }
@@ -325,7 +303,7 @@ function scopeStep(){
   const s3lbl = {no:'No',notsure:'Not sure',yes:'Yes'};
   const structRadio = s3.map(v=>`<span class="r ${state.structural===v?'rsel':''}" onclick="setStructural('${v}')">${s3lbl[v]}</span>`).join('');
   const structHint = state.structural!=='no'
-    ? '<p class="disclaimer">Priced at your consult.</p>'+ note('Yes or &ldquo;not sure&rdquo; routes to the permit-review queue. Suburb = always pull; Chicago + structural = pull; Chicago + not sure = Justin reviews.')
+    ? '<p class="disclaimer">Priced at your consult.</p>'
     : '';
   const intro = state.bathroomType==='custom'
     ? `<h1>We&rsquo;ll scope the extras in person.</h1><p class="lede">You picked a custom build, so we price the whole project at the consult. Flag anything notable below.</p>`
@@ -433,8 +411,6 @@ function next(){ if(state.step<STEPS.length-1) state.step++; render(); window.sc
 function back(){ if(state.step>0) state.step--; render(); window.scrollTo({top:0,behavior:'smooth'}); }
 
 function render(){ renderSteps(); $('#screen').innerHTML = screenHTML(); renderPanel(); }
-
-$('#flagchk').onchange = e => document.body.classList.toggle('hideflags', !e.target.checked);
 
 render();
 </script>
